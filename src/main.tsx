@@ -1,0 +1,50 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { PerfilProvider } from './estado'
+import { Codigo, Dados, Entrar, Fase, Marcas, Senha, Termos } from './telas/Onboarding'
+import { Inicio } from './telas/Inicio'
+import { Decisoes } from './telas/Decisoes'
+import './estilo.css'
+
+function Moldura({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation()
+  return (
+    <div className="moldura">
+      <div className="faixa-teste">
+        <Link to="/">← Decisões e telas</Link>
+        <span>Versão de teste · {pathname.startsWith('/inicio') ? 'Início' : 'Cadastro'}</span>
+      </div>
+      <div className="celular">{children}</div>
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Decisoes />} />
+      <Route path="/cadastro" element={<Navigate to="/cadastro/entrar" replace />} />
+      <Route path="/cadastro/entrar" element={<Moldura><Entrar /></Moldura>} />
+      <Route path="/cadastro/senha" element={<Moldura><Senha /></Moldura>} />
+      <Route path="/cadastro/codigo" element={<Moldura><Codigo /></Moldura>} />
+      <Route path="/cadastro/dados" element={<Moldura><Dados /></Moldura>} />
+      <Route path="/cadastro/termos" element={<Moldura><Termos /></Moldura>} />
+      <Route path="/cadastro/fase" element={<Moldura><Fase /></Moldura>} />
+      <Route path="/cadastro/marcas" element={<Moldura><Marcas /></Moldura>} />
+      <Route path="/inicio/socia" element={<Moldura><Inicio tipo="socia" /></Moldura>} />
+      <Route path="/inicio/gratuita" element={<Moldura><Inicio tipo="gratuita" /></Moldura>} />
+      <Route path="/inicio/convidada" element={<Moldura><Inicio tipo="convidada" /></Moldura>} />
+      <Route path="/inicio/vantagens" element={<Moldura><Inicio tipo="gratuita" vantagensAberta /></Moldura>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <PerfilProvider><App /></PerfilProvider>
+    </BrowserRouter>
+  </React.StrictMode>,
+)

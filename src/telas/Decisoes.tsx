@@ -1,0 +1,143 @@
+import { Link } from 'react-router-dom'
+
+// Página "App 2.0: decisões e telas". Atualizar a cada decisão nova.
+// status: 'ok' = decidido, 'pend' = pendente, 'prop' = proposta do Claude aguardando a Elisa
+
+type Linha = { status: 'ok' | 'pend' | 'prop'; texto: string }
+type Secao = { num: string; titulo: string; estado: string; telas?: { nome: string; para: string }[]; linhas: Linha[] }
+
+const ATUALIZADO = '15/12/2026'
+
+const SECOES: Secao[] = [
+  {
+    num: '00', titulo: 'Base e hospedagem', estado: 'No ar para teste',
+    linhas: [
+      { status: 'ok', texto: 'App fora do WordPress, no endereço app.enxovalinteligente.com.br. WordPress fica só para vendas, blog e captura.' },
+      { status: 'ok', texto: 'Hospedagem na Vercel (conta da Elisa) e código no GitHub (enxoval-app).' },
+      { status: 'ok', texto: 'Mesmo Supabase de hoje. Alunas atuais entram com a conta que já têm, sem importação.' },
+      { status: 'pend', texto: 'Endereço app.enxovalinteligente.com.br: o DNS está na Cloudflare da agência. Pedir à agência acesso de Super Administrator. Até lá, os testes usam o link da Vercel.' },
+      { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
+      { status: 'ok', texto: 'Por enquanto as telas usam dados de exemplo e não gravam nada no Supabase.' },
+    ],
+  },
+  {
+    num: '01', titulo: 'Acesso e cadastro', estado: 'Telas prontas para testar',
+    telas: [
+      { nome: '1 Entrar', para: '/cadastro/entrar' }, { nome: '2 Senha', para: '/cadastro/senha' },
+      { nome: '3 Código', para: '/cadastro/codigo' }, { nome: '4 Dados', para: '/cadastro/dados' },
+      { nome: '5 Termos', para: '/cadastro/termos' }, { nome: '6 Fase', para: '/cadastro/fase' },
+      { nome: '7 Marcas', para: '/cadastro/marcas' },
+    ],
+    linhas: [
+      { status: 'ok', texto: 'Manter as 7 etapas: entrar, senha, código, dados, termos, fase, marcas.' },
+      { status: 'ok', texto: 'Google ou e-mail e senha. Pelo Google pula senha e código.' },
+      { status: 'ok', texto: 'Cidade: escolher o estado e depois a cidade da lista de temperaturas (como hoje), não texto livre.' },
+      { status: 'ok', texto: 'Quem já é cliente termina o cadastro como fundadora.' },
+      { status: 'prop', texto: 'Se ela não autorizar o uso da data (dado de saúde), o app mostra a lista completa sem filtrar pela fase, e oferece autorizar depois.' },
+      { status: 'prop', texto: 'Senha: além de 8 caracteres com letras e números, conferir se as duas senhas são iguais (incluído no teste).' },
+      { status: 'pend', texto: 'Texto dos Termos de Uso e da Política de Privacidade (revisão de advogado LGPD, porque a data da gestação é dado de saúde).' },
+      { status: 'pend', texto: 'Ligar o login pelo Google no Supabase (precisa criar o acesso no Google Cloud).' },
+    ],
+  },
+  {
+    num: '02', titulo: 'Início', estado: 'Telas prontas para testar',
+    telas: [
+      { nome: 'Início da sócia', para: '/inicio/socia' }, { nome: 'Início gratuito', para: '/inicio/gratuita' },
+      { nome: 'Início da convidada', para: '/inicio/convidada' }, { nome: 'Folha de vantagens', para: '/inicio/vantagens' },
+    ],
+    linhas: [
+      { status: 'ok', texto: 'Uma versão para sócia e outra gratuita. Na gratuita, Cupons e Ofertas aparecem com cadeado e abrem a folha de vantagens.' },
+      { status: 'ok', texto: 'Economia da sócia = "economia estimada": soma do desconto dos cupons que ela copiou.' },
+      { status: 'pend', texto: '"Você economizaria até R$" na gratuita: precisa de preço de referência por item no catálogo (painel admin).' },
+      { status: 'pend', texto: 'Convite com cupom de 15% válido por 48h: sugerido para uma 2ª etapa, sem resposta ainda.' },
+      { status: 'pend', texto: 'Preço do clube (aparece como R$ 00/mês).' },
+    ],
+  },
+  {
+    num: '03', titulo: 'Cupons e ofertas', estado: 'A construir',
+    linhas: [
+      { status: 'ok', texto: 'Cupons por marca com quantidade e prazo. Ofertas só para sócias; gratuita vê vitrine sem preço e sem link.' },
+    ],
+  },
+  {
+    num: '04', titulo: 'Minha lista', estado: 'A construir',
+    linhas: [
+      { status: 'ok', texto: 'Itens por fase, com as ofertas vigentes de cada um, e a planilha atual. Gratuita vê os itens sem as ofertas.' },
+    ],
+  },
+  {
+    num: '05', titulo: 'Fórum', estado: 'A construir',
+    linhas: [
+      { status: 'ok', texto: 'Avaliações com ranking por categoria e perguntas respondidas pela Elisa. Gratuita lê e pergunta, mas não avalia.' },
+    ],
+  },
+  {
+    num: '06', titulo: 'Meu clube', estado: 'A construir',
+    linhas: [
+      { status: 'ok', texto: 'Carteirinha, economia, sequência, desafios e convites. Gratuita tem carteirinha grátis e botão para assinar.' },
+    ],
+  },
+  {
+    num: '07', titulo: 'Ajustes da conta', estado: 'A construir',
+    linhas: [
+      { status: 'ok', texto: 'Perfil, avisos, privacidade (inclui tirar os consentimentos) e excluir conta.' },
+    ],
+  },
+  {
+    num: '08', titulo: 'Painel admin (computador)', estado: 'A construir',
+    linhas: [
+      { status: 'ok', texto: 'Para a equipe: marcas, cupons, ofertas, catálogo e moderação.' },
+    ],
+  },
+  {
+    num: '09', titulo: 'Marca e nome do clube', estado: 'Em aberto',
+    linhas: [
+      { status: 'pend', texto: 'Logo final (sem estrela, com coração ou só "enxoval"). As telas usam a logo sem estrela, marinho e rosa.' },
+      { status: 'pend', texto: 'Nome do clube: "Clube do Bebê" está bloqueado no INPI na classe 35.' },
+    ],
+  },
+]
+
+const ROTULO = { ok: 'Decidido', pend: 'Pendente', prop: 'Proposta' }
+
+export function Decisoes() {
+  const total = SECOES.flatMap((s) => s.linhas)
+  const conta = (st: Linha['status']) => total.filter((l) => l.status === st).length
+  return (
+    <div className="decisoes">
+      <header className="dec-cab">
+        <img src="/logo.png" alt="Enxoval Inteligente" className="dec-logo" />
+        <p className="dec-kicker">Atualizado em {ATUALIZADO}</p>
+        <h1>App 2.0: decisões e telas</h1>
+        <p className="dec-sub">O que já foi decidido, o que está pendente e as telas prontas para clicar. As telas usam dados de exemplo: nada é gravado no sistema das alunas.</p>
+        <div className="dec-resumo">
+          <span className="st st-ok">{conta('ok')} decididos</span>
+          <span className="st st-prop">{conta('prop')} propostas</span>
+          <span className="st st-pend">{conta('pend')} pendentes</span>
+        </div>
+        <Link className="btn dec-btn" to="/cadastro/entrar">Testar do começo: cadastro até o Início</Link>
+      </header>
+
+      {SECOES.map((s) => (
+        <section className="dec-secao" key={s.num} id={`s${s.num}`}>
+          <div className="dec-secao-cab">
+            <span className="dec-num">{s.num}</span>
+            <h2>{s.titulo}</h2>
+            <span className={`dec-estado ${s.estado.startsWith('A construir') ? 'cinza' : s.estado === 'Em aberto' ? 'amarelo' : 'verde'}`}>{s.estado}</span>
+          </div>
+          {s.telas && (
+            <div className="dec-telas">
+              {s.telas.map((t) => <Link key={t.para} to={t.para} className="dec-tela">{t.nome} →</Link>)}
+            </div>
+          )}
+          <ul>
+            {s.linhas.map((l, i) => (
+              <li key={i}><span className={`st st-${l.status}`}>{ROTULO[l.status]}</span><span>{l.texto}</span></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <footer className="dec-rodape">Versão de teste. Endereço provisório da Vercel até o domínio app.enxovalinteligente.com.br ser ligado.</footer>
+    </div>
+  )
+}
