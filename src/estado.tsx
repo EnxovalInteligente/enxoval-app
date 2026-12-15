@@ -37,7 +37,7 @@ export function PerfilProvider({ children }: { children: ReactNode }) {
       return PERFIL_VAZIO
     }
   })
-  useEffect(() => { sessionStorage.setItem(CHAVE, JSON.stringify(perfil)) }, [perfil])
+  useEffect(() => { try { sessionStorage.setItem(CHAVE, JSON.stringify(perfil)) } catch { /* navegador sem armazenamento */ } }, [perfil])
   return (
     <PerfilCtx.Provider value={{
       perfil,

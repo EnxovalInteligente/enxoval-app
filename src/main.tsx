@@ -1,11 +1,14 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PerfilProvider } from './estado'
 import { Codigo, Dados, Entrar, Fase, Marcas, Senha, Termos } from './telas/Onboarding'
 import { Inicio } from './telas/Inicio'
 import { Decisoes } from './telas/Decisoes'
 import './estilo.css'
+
+// Build para pré-visualização fora da Vercel (sem URL própria): navegação em memória.
+const Roteador = import.meta.env.VITE_MEMORIA ? MemoryRouter : BrowserRouter
 
 function Moldura({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -43,8 +46,8 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <Roteador>
       <PerfilProvider><App /></PerfilProvider>
-    </BrowserRouter>
+    </Roteador>
   </React.StrictMode>,
 )

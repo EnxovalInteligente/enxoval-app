@@ -1,11 +1,12 @@
 import { type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
+import logo from './img/logo.png'
 
 export function Logo({ pequeno = false }: { pequeno?: boolean }) {
   return (
     <div className={pequeno ? 'logo logo-p' : 'logo'}>
       <span className="pill-clube">Clube</span>
-      <img src="/logo.png" alt="Enxoval Inteligente" />
+      <img src={logo} alt="Enxoval Inteligente" />
     </div>
   )
 }

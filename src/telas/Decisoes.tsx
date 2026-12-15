@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import logo from '../img/logo.png'
 
 // Página "App 2.0: decisões e telas". Atualizar a cada decisão nova.
 // status: 'ok' = decidido, 'pend' = pendente, 'prop' = proposta do Claude aguardando a Elisa
@@ -106,7 +107,7 @@ export function Decisoes() {
   return (
     <div className="decisoes">
       <header className="dec-cab">
-        <img src="/logo.png" alt="Enxoval Inteligente" className="dec-logo" />
+        <img src={logo} alt="Enxoval Inteligente" className="dec-logo" />
         <p className="dec-kicker">Atualizado em {ATUALIZADO}</p>
         <h1>App 2.0: decisões e telas</h1>
         <p className="dec-sub">O que já foi decidido, o que está pendente e as telas prontas para clicar. As telas usam dados de exemplo: nada é gravado no sistema das alunas.</p>

@@ -1,1 +1,1 @@
-{"root":["./src/comum.tsx","./src/estado.tsx","./src/main.tsx","./src/dados/exemplo.ts","./src/telas/Decisoes.tsx","./src/telas/Inicio.tsx","./src/telas/Onboarding.tsx"],"version":"5.6.3"}
+{"root":["./src/comum.tsx","./src/estado.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/dados/exemplo.ts","./src/telas/Decisoes.tsx","./src/telas/Inicio.tsx","./src/telas/Onboarding.tsx"],"version":"5.6.3"}
