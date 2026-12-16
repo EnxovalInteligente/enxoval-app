@@ -12,19 +12,10 @@ export const ESTADOS: [string, string][] = [
   ['SE', 'Sergipe'], ['TO', 'Tocantins'],
 ]
 
-// Exemplo: no app real, as cidades vêm de temperaturas_cidades.
-// Estados sem nenhuma cidade aqui simulam "estado ainda sem cidade na base".
-export const CIDADES_POR_ESTADO: Record<string, string[]> = {
-  BA: ['Feira de Santana', 'Salvador'],
-  DF: ['Brasília'],
-  MG: ['Belo Horizonte', 'Juiz de Fora', 'Uberlândia'],
-  PI: ['Teresina'],
-  PR: ['Curitiba', 'Londrina', 'Maringá'],
-  RJ: ['Niterói', 'Rio de Janeiro'],
-  RS: ['Caxias do Sul', 'Pelotas', 'Porto Alegre'],
-  SC: ['Blumenau', 'Florianópolis', 'Joinville'],
-  SP: ['Atibaia', 'Campinas', 'Ribeirão Preto', 'São Paulo', 'Tatuí'],
-}
+// Cidades copiadas da planilha base 2025 (aba "oculta"): todos os municípios dos 27 estados.
+// No app real, a lista vem da tabela temperaturas_cidades do Supabase.
+import cidades from './cidades.json'
+export const CIDADES_POR_ESTADO: Record<string, string[]> = cidades
 
 export const MARCAS = [
   'Bebê Conforto Dorel', 'Burigotto', 'Chicco', 'Cia Malhas', 'Fisher-Price', 'Granado',

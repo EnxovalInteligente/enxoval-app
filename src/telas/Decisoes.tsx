@@ -37,7 +37,7 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Google ou e-mail e senha. Pelo Google pula senha e código.' },
       { status: 'ok', texto: 'Cidade: escolher o estado e depois a cidade da lista de temperaturas (como hoje), não texto livre.' },
       { status: 'ok', texto: 'Quem já é cliente termina o cadastro como fundadora.' },
-      { status: 'prop', texto: 'A lista mostra sempre os 27 estados pelo nome. Estado sem nenhuma cidade na base de temperaturas: a mãe digita a cidade e a equipe recebe aviso para cadastrar (no teste, ex.: Acre).' },
+      { status: 'ok', texto: 'Os 27 estados pelo nome e depois a cidade, sempre em lista: a base de temperaturas tem todos os municípios de todos os estados. O teste já usa as cidades da planilha base 2025.' },
       { status: 'ok', texto: 'Tela de entrada sem o link "Conheça o clube" e com rodapé discreto: Termos, Privacidade e Ajuda. CNPJ, razão social e contato completos ficam em Ajustes > Sobre.' },
       { status: 'prop', texto: 'Se ela não autorizar o uso da data (dado de saúde), o app mostra a lista completa sem filtrar pela fase, e oferece autorizar depois.' },
       { status: 'prop', texto: 'Senha: além de 8 caracteres com letras e números, conferir se as duas senhas são iguais (incluído no teste).' },

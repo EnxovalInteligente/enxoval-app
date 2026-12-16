@@ -168,17 +168,10 @@ export function Dados() {
         {ESTADOS.map(([uf, nome]) => <option key={uf} value={uf}>{nome}</option>)}
       </select>
       <label>Cidade</label>
-      {perfil.uf && !cidades.length ? (
-        <>
-          <input placeholder="Digite a sua cidade" value={perfil.cidade} onChange={(e) => atualizar({ cidade: e.target.value })} />
-          <p className="nota">Ainda não temos as temperaturas das cidades desse estado. Digite a sua cidade que a gente cadastra e avisa você.</p>
-        </>
-      ) : (
-        <select value={perfil.cidade} disabled={!perfil.uf} onChange={(e) => atualizar({ cidade: e.target.value })}>
-          <option value="">{perfil.uf ? 'Escolha a cidade' : 'Escolha o estado antes'}</option>
-          {cidades.map((c) => <option key={c}>{c}</option>)}
-        </select>
-      )}
+      <select value={perfil.cidade} disabled={!perfil.uf} onChange={(e) => atualizar({ cidade: e.target.value })}>
+        <option value="">{perfil.uf ? 'Escolha a cidade' : 'Escolha o estado antes'}</option>
+        {cidades.map((c) => <option key={c}>{c}</option>)}
+      </select>
       {tocou && (erros.uf || erros.cidade) && <p className="erro">{erros.uf || erros.cidade}</p>}
       <button className="btn" onClick={() => { setTocou(true); if (ok) nav('/cadastro/termos') }}>Continuar</button>
     </Tela>
