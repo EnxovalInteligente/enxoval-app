@@ -7,14 +7,14 @@ import logo from '../img/logo.png'
 type Linha = { status: 'ok' | 'pend' | 'prop'; texto: string }
 type Secao = { num: string; titulo: string; estado: string; telas?: { nome: string; para: string }[]; linhas: Linha[] }
 
-const ATUALIZADO = '15/12/2026'
+const ATUALIZADO = '16/12/2026'
 
 const SECOES: Secao[] = [
   {
     num: '00', titulo: 'Base e hospedagem', estado: 'No ar para teste',
     linhas: [
       { status: 'ok', texto: 'App fora do WordPress, no endereço app.enxovalinteligente.com.br. WordPress fica só para vendas, blog e captura.' },
-      { status: 'ok', texto: 'Hospedagem na Vercel (conta da Elisa) e código no GitHub (enxoval-app).' },
+      { status: 'ok', texto: 'Hospedagem na Vercel (conta da Elisa) e código no GitHub (enxoval-app). No ar desde 16/12 em enxoval-app-navy.vercel.app; cada mudança publica sozinha.' },
       { status: 'ok', texto: 'Mesmo Supabase de hoje. Alunas atuais entram com a conta que já têm, sem importação.' },
       { status: 'pend', texto: 'Endereço app.enxovalinteligente.com.br: o DNS está na Cloudflare da agência. Pedir à agência acesso de Super Administrator. Até lá, os testes usam o link da Vercel.' },
       { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
