@@ -12,10 +12,23 @@ const Roteador = import.meta.env.VITE_MEMORIA ? MemoryRouter : BrowserRouter
 
 function Moldura({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
+  const largo = typeof window !== 'undefined' && window.innerWidth >= 900
+  const [modo, setModo] = React.useState<'celular' | 'computador'>(() => {
+    try { return (sessionStorage.getItem('modo-tela') as 'celular' | 'computador') || 'computador' } catch { return 'computador' }
+  })
+  const escolher = (m: 'celular' | 'computador') => { setModo(m); try { sessionStorage.setItem('modo-tela', m) } catch { /* sem armazenamento */ } }
+  const pc = largo && modo === 'computador'
   return (
-    <div className="moldura">
+    <div className={`moldura ${pc ? 'modo-pc' : ''}`}>
       <div className="faixa-teste">
         <Link to="/">← Decisões e telas</Link>
+        {largo && (
+          <span className="alternar">
+            Ver como:
+            <button className={modo === 'celular' ? 'on' : ''} onClick={() => escolher('celular')}>Celular</button>
+            <button className={modo === 'computador' ? 'on' : ''} onClick={() => escolher('computador')}>Computador</button>
+          </span>
+        )}
         <span>Versão de teste · {pathname.startsWith('/inicio') ? 'Início' : 'Cadastro'}</span>
       </div>
       <div className="celular">{children}</div>

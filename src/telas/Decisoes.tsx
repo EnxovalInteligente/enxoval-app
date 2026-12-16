@@ -20,6 +20,7 @@ const SECOES: Secao[] = [
       { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
       { status: 'ok', texto: 'Por enquanto as telas usam dados de exemplo e não gravam nada no Supabase.' },
       { status: 'ok', texto: 'Regra: a mãe precisa ter ótima experiência no celular e no computador. Toda decisão que afete uma das duas é levada à Elisa.' },
+      { status: 'prop', texto: 'No computador, layout próprio: menu lateral no lugar da barra de baixo e conteúdo em colunas; cadastro em cartão no centro. Já dá para ver nas telas (botão "Ver como: Computador" no topo).' },
       { status: 'ok', texto: 'Identidade visual oficial (16/12): 8 cores, Fraunces nos títulos (no lugar da Recoleta até confirmar a licença web), Montserrat no texto e Caveat na nota da Elisa.' },
     ],
   },

@@ -97,7 +97,8 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
         </button>
 
         {tipo === 'socia' ? (
-          <>
+          <div className="colunas">
+            <div className="col-principal">
             <section className="card-escuro economia">
               <div className="linha-topo">
                 <span>Você economizou em dezembro</span>
@@ -128,6 +129,8 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
               ))}
             </div>
 
+            </div>
+            <div className="col-lateral">
             <div className="secao-tit"><h2>Cupom da semana</h2><a className="link">Ver cupons</a></div>
             <div className="cupom">
               <small>{CUPOM_DESTAQUE.marca}</small>
@@ -146,9 +149,11 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
                 </div>
               ))}
             </div>
-          </>
+            </div>
+          </div>
         ) : (
-          <>
+          <div className="colunas">
+            <div className="col-principal">
             <div className="secao-tit"><h2>Meu enxoval</h2><span className="selo-gratis">Grátis</span></div>
             <section className="card-branco">
               <div className="linha-topo"><b>34% completo</b><span>26 de 77 itens</span></div>
@@ -160,12 +165,16 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
               </div>
             </section>
 
+            </div>
+            <div className="col-lateral">
             <section className="card-escuro chamada">
               <small>Na sua lista, com os cupons do clube</small>
               <h3>Você economizaria até R$ 000 nos itens que faltam</h3>
               <small>Cálculo pelos 51 itens que faltam</small>
               <button className="btn btn-branco" onClick={() => setFolha(true)}>Quero ser sócia</button>
             </section>
+            </div>
+            <div className="col-larga">
 
             <div className="secao-tit"><div><h2>Ofertas que as sócias estão vendo agora</h2><small>Exclusivas de quem assina o clube</small></div></div>
             <div className="carrossel">
@@ -181,7 +190,8 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
                 </article>
               ))}
             </div>
-          </>
+            </div>
+          </div>
         )}
       </main>
       <BarraInferior bloqueado={gratis} abrirVantagens={() => setFolha(true)} />

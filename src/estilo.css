@@ -209,3 +209,35 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .rodape-legal { display: flex; justify-content: center; gap: 8px; margin-top: auto; padding-top: 28px; font-size: 12px; color: var(--cinza); }
 .rodape-legal a { color: var(--cinza); font-weight: 500; }
 .tela { flex: 1; }
+
+/* Alternar celular/computador no teste */
+.alternar { display: inline-flex; align-items: center; gap: 6px; }
+.alternar button { background: transparent; color: #cfdbe4; border: 1px solid #4a5b68; border-radius: 99px; padding: 3px 10px; font-size: 11.5px; }
+.alternar button.on { background: var(--branco); color: var(--grafite); border-color: var(--branco); font-weight: 700; }
+
+/* ===== Computador (opção A em decisão) ===== */
+.modo-pc .celular { max-width: none; margin: 0; border-radius: 0; box-shadow: none; min-height: calc(100vh - 34px); }
+/* Cadastro: cartão centralizado */
+.modo-pc .tela { flex: none; width: 100%; max-width: 480px; margin: 48px auto; background: var(--branco); border-radius: 22px; padding: 32px 36px 28px; box-shadow: 0 12px 40px rgba(34,49,59,.08); }
+/* Início: menu lateral + colunas */
+.modo-pc .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: calc(100vh - 34px); }
+.modo-pc .cab { grid-column: 1 / -1; padding: 14px 32px; }
+.modo-pc .logo-p img { width: 120px; }
+.modo-pc .barra { grid-column: 1; grid-row: 2; position: sticky; top: 64px; align-self: start; flex-direction: column; gap: 4px; border-top: 0; background: transparent; padding: 24px 16px; margin: 0; }
+.modo-pc .barra button { flex-direction: row; justify-content: flex-start; gap: 12px; font-size: 14px; padding: 11px 14px; border-radius: 12px; }
+.modo-pc .barra button.ativo { background: var(--branco); }
+.modo-pc .conteudo { grid-column: 2; padding: 28px 40px 60px 16px; max-width: 1160px; }
+.modo-pc .ola { font-size: 34px; }
+.modo-pc .colunas { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+.modo-pc .col-larga { grid-column: 1 / -1; }
+.modo-pc .carrossel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+.modo-pc .oferta { flex: none; }
+.modo-pc .foto { height: 150px; }
+.modo-pc .col-lateral > .secao-tit:first-child, .modo-pc .col-lateral > .card-escuro:first-child { margin-top: 24px; }
+.modo-pc .col-lateral > .card-escuro:first-child { margin-top: 18px; }
+.modo-pc .grade-cat { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.modo-pc .col-principal .grade-cat { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.modo-pc .faixa-convite { max-width: 720px; }
+/* Folha de vantagens vira janela no centro */
+.modo-pc .veu { align-items: center; }
+.modo-pc .folha { border-radius: 22px; max-width: 460px; }
