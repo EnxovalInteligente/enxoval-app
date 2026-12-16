@@ -32,11 +32,12 @@ export type Oferta = {
   preco: number
   de: number
   rodape: string
+  nota?: string // "nota da Elisa", em Caveat rosa
 }
 
 export const OFERTAS_SOCIAS: Oferta[] = [
   { tipo: 'Queimão', marca: 'Dorel', nome: 'Bebê conforto [modelo]', preco: 649.9, de: 899.9, rodape: 'Restam 12 unidades' },
-  { tipo: 'Relâmpago', marca: 'Riachuelo', nome: 'Kit 5 bodies RN', preco: 79.9, de: 119.9, rodape: 'Acaba em 02:14:09' },
+  { tipo: 'Relâmpago', marca: 'Riachuelo', nome: 'Kit 5 bodies RN', preco: 79.9, de: 119.9, rodape: 'Acaba em 02:14:09', nota: 'não encolhe na lavagem' },
   { tipo: 'Queimão', marca: 'Chicco', nome: 'Bomba de amamentação', preco: 289.9, de: 399.9, rodape: 'Restam 5 unidades' },
 ]
 
@@ -56,3 +57,5 @@ export const VANTAGENS = [
 export function reais(v: number) {
   return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
+
+export const CUPOM_DESTAQUE = { marca: 'Marca parceira', desconto: '20% off', codigo: 'CLUBE20', regra: 'Restam 40 · vale até 31/12' }

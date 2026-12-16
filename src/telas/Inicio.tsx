@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icone, Logo } from '../comum'
 import { calcularFase, primeiroNome, usePerfil } from '../estado'
-import { CATEGORIAS, OFERTAS_SOCIAS, PARA_SUA_FASE, VANTAGENS, reais } from '../dados/exemplo'
+import { CATEGORIAS, CUPOM_DESTAQUE, OFERTAS_SOCIAS, PARA_SUA_FASE, VANTAGENS, reais } from '../dados/exemplo'
 
 type Tipo = 'socia' | 'gratuita' | 'convidada'
 
@@ -119,11 +119,21 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
                   <div className="info">
                     <small className="marca-nome">{o.marca.toUpperCase()}</small>
                     <p>{o.nome}</p>
-                    <p className="preco"><b>{reais(o.preco)}</b> <s>{reais(o.de)}</s></p>
-                    <small className="rosa">{o.tipo === 'Relâmpago' ? `Acaba em ${relampago}` : o.rodape}</small>
+                    <p className="preco"><s>{reais(o.de)}</s> <b>{reais(o.preco)}</b></p>
+                    <small className="preco-clube">preço do clube</small>
+                    {o.nota && <p className="nota-elisa">{o.nota}</p>}
+                    <br /><small className="rosa">{o.tipo === 'Relâmpago' ? `Acaba em ${relampago}` : o.rodape}</small>
                   </div>
                 </article>
               ))}
+            </div>
+
+            <div className="secao-tit"><h2>Cupom da semana</h2><a className="link">Ver cupons</a></div>
+            <div className="cupom">
+              <small>{CUPOM_DESTAQUE.marca}</small>
+              <div className="desconto">{CUPOM_DESTAQUE.desconto}</div>
+              <span className="codigo-pilula">{CUPOM_DESTAQUE.codigo}</span>
+              <p className="nota" style={{ margin: '8px 0 0' }}>{CUPOM_DESTAQUE.regra}</p>
             </div>
 
             <div className="secao-tit"><h2>Para a sua fase agora</h2><a className="link">Lista completa</a></div>

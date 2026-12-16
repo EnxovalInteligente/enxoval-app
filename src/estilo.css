@@ -1,18 +1,33 @@
 :root {
-  --marinho: #2e4356;
-  --marinho-esc: #24384a;
-  --rosa: #b8566f;
-  --rosa-claro: #f6e3e8;
+  /* Identidade visual oficial (aprovada em 16/12/2026).
+     Proporção: brancos 50%, azuis 35%, rosas 15%. */
+  --branco: #ffffff;
+  --nevoa: #eef3f6;
+  --azul-bebe: #c9dae5;
   --azul: #648ca5;
-  --nevoa: #c1d1db;
-  --gelo: #f4f6f8;
-  --linha: #dfe5ea;
-  --texto: #2e3a42;
-  --cinza: #6b7780;
-  --verde: #3e6b52;
-  --amarelo: #f6d34a;
-  --serif: 'Fraunces', Georgia, serif;
-  --sans: 'Montserrat', system-ui, sans-serif;
+  --azul-profundo: #2c4656;
+  --grafite: #22313b;
+  --rosa-bebe: #ebc7d0;
+  --rosa: #b8566f;
+
+  /* Fontes. Para trocar os títulos para Recoleta (quando a licença web
+     estiver confirmada), basta mudar --fonte-titulo e carregar a fonte. */
+  --fonte-titulo: 'Fraunces', Georgia, serif;
+  --fonte-texto: 'Montserrat', system-ui, sans-serif;
+  --fonte-nota: 'Caveat', cursive;
+
+  /* Apelidos usados no código */
+  --marinho: var(--azul-profundo);
+  --marinho-esc: var(--grafite);
+  --texto: var(--grafite);
+  --gelo: var(--nevoa);
+  --rosa-claro: #f6e6ea; /* rosa bebê clareado, só para fundos */
+  --linha: #dde6ec;
+  --cinza: #5f6f7a;
+  --verde: var(--azul-profundo);
+  --amarelo: #f6d34a; /* só a faixa do convite, como no desenho */
+  --serif: var(--fonte-titulo);
+  --sans: var(--fonte-texto);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -68,7 +83,7 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .regra.ok { color: var(--verde); font-weight: 600; }
 .regra.ok .bolinha { background: var(--verde); border-color: var(--verde); }
 .codigo { display: flex; gap: 8px; }
-.codigo input { text-align: center; font-size: 22px; font-weight: 700; padding: 12px 0; border-color: var(--nevoa); }
+.codigo input { text-align: center; font-size: 22px; font-weight: 700; padding: 12px 0; border-color: var(--azul-bebe); }
 .lado { display: flex; gap: 10px; }
 .caixas { background: #fff; border: 1.5px solid var(--linha); border-radius: 14px; }
 .caixa { display: flex; gap: 12px; align-items: flex-start; padding: 15px 14px; margin: 0; font-weight: 400; font-size: 13.5px; line-height: 1.5; }
@@ -78,14 +93,14 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .opcao.sel { border-color: var(--marinho); background: #eef2f6; }
 .opcao .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--gelo); display: grid; place-items: center; color: var(--marinho); }
 .fase-calc { margin-top: 12px; background: #fff; border: 1.5px solid var(--linha); border-radius: 12px; padding: 12px 14px; font-size: 14px; display: flex; gap: 10px; align-items: center; }
-.tag { background: var(--rosa-claro); color: var(--rosa); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+.tag { background: var(--rosa-bebe); color: var(--rosa); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
 .aviso { background: #fff; border-left: 3px solid var(--rosa); padding: 12px 14px; border-radius: 8px; font-size: 13px; line-height: 1.5; margin-top: 14px; }
 .aviso.ok { border-color: var(--verde); }
 .topo-pular { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
 .link { background: none; border: 0; color: var(--azul); font-weight: 600; font-size: 13px; }
 .grade-marcas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .marca { padding: 14px 10px; border-radius: 12px; border: 1.5px solid var(--linha); background: #fff; font-size: 13px; font-weight: 600; color: var(--texto); }
-.marca.sel { border-color: var(--rosa); background: var(--rosa-claro); color: var(--rosa); }
+.marca.sel { border-color: var(--rosa); background: var(--rosa-bebe); color: var(--rosa); }
 
 /* Início */
 .app { display: flex; flex-direction: column; flex: 1; min-height: 100%; }
@@ -121,6 +136,9 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .info p { margin: 3px 0; font-size: 13px; }
 .marca-nome { font-size: 10px; font-weight: 700; color: var(--cinza); letter-spacing: .04em; }
 .preco s { color: #9aa6ae; font-size: 11px; }
+.preco b { color: var(--rosa); font-size: 15px; }
+.info .preco-clube { color: var(--rosa); font-size: 10.5px; font-weight: 600; }
+.nota-elisa, .info .nota-elisa { font-family: var(--fonte-nota); color: var(--rosa); font-size: 17px; line-height: 1.1; margin: 4px 0 2px; }
 .borrado b { filter: blur(3px); }
 .info small { font-size: 11px; color: var(--cinza); }
 .lista-fase { background: #fff; border-radius: 14px; border: 1px solid var(--linha); }
@@ -129,8 +147,8 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .item-fase div { flex: 1; }
 .item-fase p { margin: 0; font-size: 13.5px; color: var(--texto); }
 .item-fase small { font-size: 11.5px; }
-.circulo { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--nevoa); flex: none; }
-.selo-gratis { font-size: 11px; font-weight: 700; color: var(--verde); background: #e3efe7; padding: 3px 9px; border-radius: 99px; }
+.circulo { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--azul-bebe); flex: none; }
+.selo-gratis { font-size: 11px; font-weight: 700; color: var(--azul-profundo); background: var(--azul-bebe); padding: 3px 9px; border-radius: 99px; }
 .card-branco { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 16px; }
 .barra-prog { height: 6px; border-radius: 6px; background: var(--gelo); margin: 10px 0 14px; overflow: hidden; }
 .barra-prog span { display: block; height: 100%; background: var(--azul); }
@@ -170,7 +188,7 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .dec-num { font-weight: 700; color: var(--rosa); font-size: 13px; }
 .dec-secao h2 { font-size: 22px; flex: 1; }
 .dec-estado { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px; }
-.dec-estado.verde { background: #e3efe7; color: var(--verde); }
+.dec-estado.verde { background: var(--azul-bebe); color: var(--azul-profundo); }
 .dec-estado.cinza { background: var(--gelo); color: var(--cinza); }
 .dec-estado.amarelo { background: #fff3c4; color: #7a5d00; }
 .dec-telas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -178,7 +196,13 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .dec-secao ul { list-style: none; padding: 0; margin: 14px 0 0; }
 .dec-secao li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--gelo); font-size: 14px; line-height: 1.55; }
 .st { min-width: 74px; text-align: center; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap; flex: none; margin-top: 2px; }
-.st-ok { background: #e3efe7; color: var(--verde); }
+.st-ok { background: var(--azul-bebe); color: var(--azul-profundo); }
 .st-pend { background: #fff3c4; color: #7a5d00; }
 .st-prop { background: var(--rosa-claro); color: var(--rosa); }
 .dec-rodape { text-align: center; color: var(--cinza); font-size: 12px; margin-top: 28px; }
+
+/* Cupom (modelo da marca): borda tracejada rosa, código em pílula rosa bebê */
+.cupom { border: 2px dashed var(--rosa); border-radius: 16px; background: var(--branco); padding: 16px; text-align: center; }
+.cupom small { color: var(--cinza); font-size: 12px; }
+.cupom .desconto { font-family: var(--fonte-titulo); color: var(--rosa); font-size: 34px; line-height: 1.1; margin: 4px 0 8px; }
+.cupom .codigo-pilula { display: inline-block; background: var(--rosa-bebe); color: var(--grafite); font-weight: 700; letter-spacing: .06em; padding: 6px 14px; border-radius: 10px; }
