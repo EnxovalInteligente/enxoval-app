@@ -76,7 +76,7 @@ const SECOES: Secao[] = [
       { status: 'pend', texto: 'Card de economia: o desenho novo soma "o desconto das compras que as marcas confirmaram" (relatório mensal de cada marca, um código por sócia). Em 15/12 foi decidida a "economia estimada" (soma dos cupons copiados). Falta a Elisa escolher qual vale.' },
       { status: 'prop', texto: 'Estoque do queimão e dos cupons: o app só sabe o número real se a marca atualizar no painel; senão contamos quantas sócias copiaram o código. Proposta: contar cópias e a equipe ajusta à mão.' },
       { status: 'prop', texto: 'Convites de fundadora: cada sócia ganha um link com código; quando a amiga assina pela Hotmart, ligamos a compra ao convite e liberamos o cupom extra. É trabalho médio; proposta: deixar para a 2ª etapa, junto do convite de 15%.' },
-      { status: 'ok', texto: 'Grupo da fase: link cadastrado no painel admin para cada fase (como hoje os grupos por mês da DPP).' },
+      { status: 'prop', texto: 'Grupo da fase: link cadastrado no painel admin para cada fase, trocado à mão quando o grupo enche (como hoje os grupos por mês da DPP). É simples.' },
       { status: 'pend', texto: '"Você economizaria até R$" na gratuita: precisa de preço de referência por item no catálogo (painel admin).' },
       { status: 'pend', texto: 'Convite com cupom de 15% válido por 48h: sugerido para uma 2ª etapa, sem resposta ainda.' },
       { status: 'pend', texto: 'Preço do clube (aparece como R$ 00/mês).' },
