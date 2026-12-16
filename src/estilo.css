@@ -215,7 +215,7 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .alternar button { background: transparent; color: #cfdbe4; border: 1px solid #4a5b68; border-radius: 99px; padding: 3px 10px; font-size: 11.5px; }
 .alternar button.on { background: var(--branco); color: var(--grafite); border-color: var(--branco); font-weight: 700; }
 
-/* ===== Computador (opção A em decisão) ===== */
+/* ===== Computador: layout próprio (decidido em 16/12/2026) ===== */
 .modo-pc .celular { max-width: none; margin: 0; border-radius: 0; box-shadow: none; min-height: calc(100vh - 34px); }
 /* Cadastro: cartão centralizado */
 .modo-pc .tela { flex: none; width: 100%; max-width: 480px; margin: 48px auto; background: var(--branco); border-radius: 22px; padding: 32px 36px 28px; box-shadow: 0 12px 40px rgba(34,49,59,.08); }
