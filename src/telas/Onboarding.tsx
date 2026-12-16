@@ -202,7 +202,7 @@ export function Termos() {
           <span>Receber descontos por e-mail e WhatsApp</span>
         </label>
       </div>
-      <button className="btn" disabled={!perfil.aceiteTermos} onClick={() => nav('/cadastro/fase')}>Continuar</button>
+      <button className="btn" disabled={!perfil.aceiteTermos} onClick={() => nav(perfil.aceiteSaude ? '/cadastro/fase' : '/cadastro/marcas')}>Continuar</button>
     </Tela>
   )
 }
@@ -245,6 +245,7 @@ export function Marcas() {
   const nav = useNavigate()
   const { perfil, atualizar } = usePerfil()
   const destino = perfil.clienteAtual ? '/inicio/socia' : '/inicio/gratuita'
+  useEffect(() => { if (!perfil.aceiteSaude && (perfil.momento || perfil.data)) atualizar({ momento: '', data: '' }) }, [])
   function alternar(m: string) {
     atualizar({ marcas: perfil.marcas.includes(m) ? perfil.marcas.filter((x) => x !== m) : [...perfil.marcas, m] })
   }

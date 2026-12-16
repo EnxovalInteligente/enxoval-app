@@ -67,7 +67,10 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
   const convite = useContador(47 * 3600 + 59 * 60 + 12)
   const nome = primeiroNome(perfil.nome)
   const fase = calcularFase(perfil.momento, perfil.data)
-  const rotuloFase = fase && 'rotulo' in fase ? fase.rotulo : tipo === 'socia' ? 'Bebê com 2 meses · Primeiros meses' : 'Gestante · 32 semanas'
+  // Sem consentimento da data (após o cadastro): nenhuma fase, lista completa.
+  const semData = perfil.email !== '' && !perfil.aceiteSaude
+  const rotuloFase = semData ? 'Informe a data prevista para ver a sua fase'
+    : fase && 'rotulo' in fase ? fase.rotulo : tipo === 'socia' ? 'Bebê com 2 meses · Primeiros meses' : 'Gestante · 32 semanas'
   const gratis = tipo !== 'socia'
 
   return (
@@ -139,7 +142,7 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
               <p className="nota" style={{ margin: '8px 0 0' }}>{CUPOM_DESTAQUE.regra}</p>
             </div>
 
-            <div className="secao-tit"><h2>Para a sua fase agora</h2><a className="link">Lista completa</a></div>
+            <div className="secao-tit"><h2>{semData ? 'Itens da lista' : 'Para a sua fase agora'}</h2><a className="link">Lista completa</a></div>
             <div className="lista-fase">
               {PARA_SUA_FASE.map((i) => (
                 <div className="item-fase" key={i.nome}>
