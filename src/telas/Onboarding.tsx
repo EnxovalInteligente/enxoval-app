@@ -30,7 +30,7 @@ export function Entrar() {
       <Progresso etapa={1} />
       <Logo />
       <h1>Entre ou crie sua conta</h1>
-      <p className="sub">Entre com o Google ou com o seu e-mail.</p>
+      <p className="sub">Primeira vez aqui? É só continuar com o Google ou digitar o seu e-mail. A conta é grátis.</p>
       <button className="btn btn-google" onClick={google}>
         <span className="g">G</span> Continuar com Google
       </button>
@@ -45,7 +45,7 @@ export function Entrar() {
         <input type="checkbox" checked={perfil.clienteAtual} onChange={(e) => atualizar({ clienteAtual: e.target.checked })} />
         <span><b>Teste:</b> simular que este e-mail já é cliente do curso (vira fundadora)</span>
       </label>
-      <p className="rodape-link">Ainda não é sócia? <a href="#" onClick={(e) => e.preventDefault()}>Conheça o clube</a></p>
+      <p className="rodape-link">Quer saber o que a sócia ganha? <a href="#" onClick={(e) => e.preventDefault()}>Conheça o clube</a></p>
     </Tela>
   )
 }
