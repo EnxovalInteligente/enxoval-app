@@ -45,7 +45,6 @@ export function Entrar() {
         <input type="checkbox" checked={perfil.clienteAtual} onChange={(e) => atualizar({ clienteAtual: e.target.checked })} />
         <span><b>Teste:</b> simular que este e-mail já é cliente do curso (vira fundadora)</span>
       </label>
-      <p className="rodape-link">Quer saber o que a sócia ganha? <a href="#" onClick={(e) => e.preventDefault()}>Conheça o clube</a></p>
     </Tela>
   )
 }
