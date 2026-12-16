@@ -195,7 +195,7 @@ export function Termos() {
         </label>
         <label className="caixa">
           <input type="checkbox" checked={perfil.aceiteSaude} onChange={(e) => atualizar({ aceiteSaude: e.target.checked })} />
-          <span>Usar a data da gestação ou do nascimento para montar a minha fase. <small>É dado de saúde; dá para apagar quando quiser.</small></span>
+          <span>Usar a data prevista do nascimento para montar a minha lista. <small>É dado de saúde; dá para apagar quando quiser.</small></span>
         </label>
         <label className="caixa">
           <input type="checkbox" checked={perfil.aceiteMarketing} onChange={(e) => atualizar({ aceiteMarketing: e.target.checked })} />
