@@ -56,6 +56,7 @@ export function Icone({ nome, tam = 20 }: { nome: string; tam?: number }) {
     case 'bebe': return <svg {...p}><circle cx="12" cy="9" r="5" /><path d="M10 9h.01M14 9h.01M10.5 11.5c.8.6 2.2.6 3 0M7 21c.5-3 2.5-5 5-5s4.5 2 5 5" /></svg>
     case 'presente': return <svg {...p}><rect x="3" y="8" width="18" height="4" /><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z" /></svg>
     case 'fogo': return <svg {...p}><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z" /></svg>
+    case 'lupa': return <svg {...p}><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></svg>
     case 'seta': return <svg {...p}><path d="M9 6l6 6-6 6" /></svg>
     case 'x': return <svg {...p}><path d="M6 6l12 12M18 6L6 18" /></svg>
     default: return <svg {...p}><path d="M5 7h14M5 12h14M5 17h9" /></svg>

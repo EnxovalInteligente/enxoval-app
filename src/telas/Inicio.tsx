@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icone, Logo } from '../comum'
 import { calcularFase, primeiroNome, usePerfil } from '../estado'
-import { CATEGORIAS, CUPOM_DESTAQUE, OFERTAS_SOCIAS, PARA_SUA_FASE, VANTAGENS, reais } from '../dados/exemplo'
+import { CATEGORIAS, CUPONS_ACABANDO, KITS, OFERTAS_SOCIAS, PROGRESSO_CATEGORIAS, PARA_SUA_FASE, VANTAGENS, reais } from '../dados/exemplo'
 
 type Tipo = 'socia' | 'gratuita' | 'convidada'
 
@@ -16,20 +16,29 @@ function useContador(segundosIniciais: number) {
   return [h, m, ss].map((n) => String(n).padStart(2, '0')).join(':')
 }
 
-function BarraInferior({ bloqueado, abrirVantagens }: { bloqueado: boolean; abrirVantagens: () => void }) {
-  const itens = [
-    { id: 'inicio', nome: 'Início' }, { id: 'cupons', nome: 'Cupons', trava: true },
-    { id: 'ofertas', nome: 'Ofertas', trava: true }, { id: 'forum', nome: 'Fórum' },
-    { id: 'lista', nome: 'Lista' }, { id: 'clube', nome: 'Clube' },
-  ]
+const ABAS = [
+  { id: 'inicio', nome: 'Início' }, { id: 'cupons', nome: 'Cupons', trava: true },
+  { id: 'ofertas', nome: 'Ofertas', trava: true }, { id: 'forum', nome: 'Fórum' },
+  { id: 'lista', nome: 'Lista' }, { id: 'clube', nome: 'Clube' },
+]
+// Marcador de novidade (cupom novo / oferta nova) — exemplo
+const NOVIDADE: Record<string, boolean> = { cupons: true, ofertas: true }
+
+export function BarraInferior({ bloqueado, abrirVantagens, ativo = 'inicio', inicio = '/inicio/socia' }:
+  { bloqueado: boolean; abrirVantagens: () => void; ativo?: string; inicio?: string }) {
+  const nav = useNavigate()
   return (
     <nav className="barra">
-      {itens.map((i) => (
-        <button key={i.id} className={i.id === 'inicio' ? 'ativo' : ''}
-          onClick={() => { if (bloqueado && i.trava) abrirVantagens() }}>
+      {ABAS.map((i) => (
+        <button key={i.id} className={i.id === ativo ? 'ativo' : ''}
+          onClick={() => {
+            if (bloqueado && i.trava) return abrirVantagens()
+            nav(i.id === 'inicio' ? inicio : `/${i.id}`)
+          }}>
           <span className="ico">
             <Icone nome={i.id} tam={21} />
             {bloqueado && i.trava && <span className="mini-trava"><Icone nome="cadeado" tam={9} /></span>}
+            {!bloqueado && NOVIDADE[i.id] && i.id !== ativo && <span className="ponto-novo" />}
           </span>
           {i.nome}
         </button>
@@ -38,7 +47,22 @@ function BarraInferior({ bloqueado, abrirVantagens }: { bloqueado: boolean; abri
   )
 }
 
-function FolhaVantagens({ fechar }: { fechar: () => void }) {
+export function Cabecalho({ gratis }: { gratis: boolean }) {
+  const { perfil } = usePerfil()
+  return (
+    <header className="cab">
+      <Logo pequeno />
+      {gratis ? <span className="selo-conta">Conta gratuita</span> : (
+        <div className="cab-dir">
+          <button className="sino" aria-label="Avisos (2 não lidos)"><Icone nome="sino" /><span className="ponto" /></button>
+          <span className="avatar" title="Iniciais; a foto é opcional, em Ajustes > Perfil">{(perfil.nome || 'Mariana Costa').split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase()}</span>
+        </div>
+      )}
+    </header>
+  )
+}
+
+export function FolhaVantagens({ fechar }: { fechar: () => void }) {
   return (
     <div className="veu" onClick={fechar}>
       <div className="folha" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="O que a sócia tem">
@@ -75,15 +99,7 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
 
   return (
     <div className="app">
-      <header className="cab">
-        <Logo pequeno />
-        {gratis ? <span className="selo-conta">Conta gratuita</span> : (
-          <div className="cab-dir">
-            <button className="sino" aria-label="Avisos"><Icone nome="sino" /><span className="ponto" /></button>
-            <span className="avatar">{(perfil.nome || 'Mariana Costa').split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase()}</span>
-          </div>
-        )}
-      </header>
+      <Cabecalho gratis={gratis} />
 
       <main className="conteudo">
         {tipo === 'convidada' && (
@@ -95,13 +111,14 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
         )}
 
         <h1 className="ola">Oi, {nome}</h1>
-        <button className="chip-fase" onClick={() => nav('/cadastro/fase')}>
+        <button className="chip-fase" onClick={() => nav(semData ? '/cadastro/fase' : '/lista')}>
           <span className="ponto-rosa" /> {rotuloFase} <Icone nome="seta" tam={14} />
         </button>
 
         {tipo === 'socia' ? (
           <div className="colunas">
             <div className="col-principal">
+            {/* 02 · Card de economia */}
             <section className="card-escuro economia">
               <div className="linha-topo">
                 <span>Você economizou em dezembro</span>
@@ -109,9 +126,9 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
               </div>
               <strong className="valor">{reais(186.4)}</strong>
               <div className="linha-base"><span>Códigos resgatados em dezembro</span><b>7</b></div>
-              <small className="obs">Economia estimada: soma do desconto dos cupons que você copiou.</small>
             </section>
 
+            {/* 03 · Ofertas só para sócias: o título traz o relâmpago que acaba primeiro */}
             <div className="secao-tit">
               <div><h2>Só para sócias</h2><small className="rosa">Relâmpago acaba em {relampago}</small></div>
               <a className="link">Ver todas</a>
@@ -132,26 +149,63 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
               ))}
             </div>
 
+            {/* 05 · Cupons acabando e kits */}
+            <div className="secao-tit"><h2>Cupons acabando</h2><a className="link" onClick={() => nav('/cupons')}>Ver todos</a></div>
+            <div className="carrossel">
+              {CUPONS_ACABANDO.map((c) => (
+                <article className="cupom-mini" key={c.id}>
+                  <div className="cupom-marca"><span className="sigla">{c.sigla}</span>{c.marca}</div>
+                  <strong>{c.valor}</strong>
+                  <small className="rosa">{c.rodape}</small>
+                  <button className="btn-claro" onClick={() => nav(`/cupons?c=${c.id}`)}>Ver cupom</button>
+                </article>
+              ))}
             </div>
-            <div className="col-lateral">
-            <div className="secao-tit"><h2>Cupom da semana</h2><a className="link">Ver cupons</a></div>
-            <div className="cupom">
-              <small>{CUPOM_DESTAQUE.marca}</small>
-              <div className="desconto">{CUPOM_DESTAQUE.desconto}</div>
-              <span className="codigo-pilula">{CUPOM_DESTAQUE.codigo}</span>
-              <p className="nota" style={{ margin: '8px 0 0' }}>{CUPOM_DESTAQUE.regra}</p>
+            <div className="secao-tit"><h2>Kits exclusivos</h2></div>
+            <div className="grade-kits">
+              {KITS.map((k) => (
+                <article className="kit" key={k.nome}>
+                  <div className="foto foto-kit">foto do kit</div>
+                  <div className="info"><p>{k.nome}</p><p className="nota-elisa">{k.nota}</p></div>
+                </article>
+              ))}
+            </div>
             </div>
 
+            <div className="col-lateral">
+            {/* 04 · Itens da fase */}
             <div className="secao-tit"><h2>{semData ? 'Itens da lista' : 'Para a sua fase agora'}</h2><a className="link">Lista completa</a></div>
             <div className="lista-fase">
               {PARA_SUA_FASE.map((i) => (
                 <div className="item-fase" key={i.nome}>
                   <span className="circulo" />
-                  <div><p>{i.nome}</p><small>{i.ofertas} ofertas agora</small></div>
+                  <div><p>{i.nome}</p><small>{i.ofertas === 0 ? 'Sem oferta agora' : i.ofertas === 1 ? '1 oferta agora' : `${i.ofertas} ofertas agora`}</small></div>
                   <Icone nome="seta" tam={16} />
                 </div>
               ))}
             </div>
+
+            {/* 06 · Meu enxoval, comunidade e convites */}
+            <div className="secao-tit"><h2>Meu enxoval</h2><a className="link">10 categorias</a></div>
+            <section className="card-branco">
+              <div className="linha-topo"><b>62% completo</b><span>48 de 77 itens</span></div>
+              <div className="barra-prog"><span style={{ width: '62%' }} /></div>
+              <div className="grade-prog">
+                {PROGRESSO_CATEGORIAS.map((c) => (
+                  <div className="prog-cat" key={c.nome}><span className="cat-ic"><Icone nome="lista" tam={16} /></span><b>{c.nome}</b><small>{c.pct}%</small></div>
+                ))}
+              </div>
+            </section>
+            <button className="card-grupo">
+              <span className="grupo-ic"><Icone nome="clube" tam={18} /></span>
+              <div><b>Grupo de mães da sua fase</b><small>WhatsApp · Fraldas, Roupinhas e Carrinhos</small></div>
+              <Icone nome="seta" tam={16} />
+            </button>
+            <section className="card-convites">
+              <h3><Icone nome="presente" tam={18} /> Você tem 3 convites de fundadora</h3>
+              <p>Cada amiga que assinar o clube vale +1 cupom exclusivo para você.</p>
+              <button className="btn btn-rosa">Convidar amigas</button>
+            </section>
             </div>
           </div>
         ) : (
@@ -197,7 +251,7 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
           </div>
         )}
       </main>
-      <BarraInferior bloqueado={gratis} abrirVantagens={() => setFolha(true)} />
+      <BarraInferior bloqueado={gratis} abrirVantagens={() => setFolha(true)} inicio={`/inicio/${tipo === 'socia' ? 'socia' : tipo}`} />
       {folha && <FolhaVantagens fechar={() => setFolha(false)} />}
     </div>
   )

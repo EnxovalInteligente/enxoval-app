@@ -4,6 +4,7 @@ import { BrowserRouter, MemoryRouter, Link, Navigate, Route, Routes, useLocation
 import { PerfilProvider } from './estado'
 import { Codigo, Dados, Entrar, Fase, Marcas, Senha, Termos } from './telas/Onboarding'
 import { Inicio } from './telas/Inicio'
+import { Cupons, EmBreve } from './telas/Cupons'
 import { LoginCodigo, LoginNovaSenha, LoginSenha } from './telas/Login'
 import { Decisoes } from './telas/Decisoes'
 import './estilo.css'
@@ -30,7 +31,7 @@ function Moldura({ children }: { children: React.ReactNode }) {
             <button className={modo === 'computador' ? 'on' : ''} onClick={() => escolher('computador')}>Computador</button>
           </span>
         )}
-        <span>Versão de teste · {pathname.startsWith('/inicio') ? 'Início' : pathname.startsWith('/entrar') ? 'Login' : 'Cadastro'}</span>
+        <span>Versão de teste · {pathname.startsWith('/cadastro') ? 'Cadastro' : pathname.startsWith('/entrar') ? 'Login' : 'Área da sócia'}</span>
       </div>
       <div className="celular">{children}</div>
     </div>
@@ -56,6 +57,11 @@ function App() {
       <Route path="/inicio/gratuita" element={<Moldura><Inicio tipo="gratuita" /></Moldura>} />
       <Route path="/inicio/convidada" element={<Moldura><Inicio tipo="convidada" /></Moldura>} />
       <Route path="/inicio/vantagens" element={<Moldura><Inicio tipo="gratuita" vantagensAberta /></Moldura>} />
+      <Route path="/cupons" element={<Moldura><Cupons /></Moldura>} />
+      <Route path="/ofertas" element={<Moldura><EmBreve aba="ofertas" titulo="Ofertas" /></Moldura>} />
+      <Route path="/forum" element={<Moldura><EmBreve aba="forum" titulo="Fórum" /></Moldura>} />
+      <Route path="/lista" element={<Moldura><EmBreve aba="lista" titulo="Minha lista" /></Moldura>} />
+      <Route path="/clube" element={<Moldura><EmBreve aba="clube" titulo="Meu clube" /></Moldura>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

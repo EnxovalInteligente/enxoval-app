@@ -248,3 +248,62 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .email-fixo { display: flex; justify-content: space-between; align-items: center; background: var(--branco); border: 1px solid var(--linha); border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-top: 6px; }
 .direita { display: flex; justify-content: flex-end; margin-top: 8px; }
 .rosa-link { color: var(--rosa); padding: 0; }
+
+/* Início da sócia: cupons acabando, kits, progresso, grupo, convites */
+.cupom-mini { flex: 0 0 168px; background: var(--branco); border: 1px solid var(--linha); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; }
+.cupom-marca { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.sigla { width: 30px; height: 30px; border-radius: 50%; background: var(--nevoa); display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: var(--grafite); flex: none; }
+.cupom-mini strong { font-family: var(--fonte-titulo); font-weight: 500; font-size: 22px; color: var(--grafite); }
+.cupom-mini small { font-size: 11.5px; }
+.btn-claro { margin-top: 4px; background: var(--nevoa); border: 0; border-radius: 10px; padding: 9px; font-weight: 600; font-size: 13px; color: var(--grafite); }
+.grade-kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kit { background: var(--branco); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
+.foto-kit { background: var(--rosa-claro); height: 96px; }
+.grade-prog { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.prog-cat { background: var(--nevoa); border-radius: 10px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
+.prog-cat .cat-ic { width: 28px; height: 28px; background: var(--branco); }
+.prog-cat small { color: var(--cinza); font-size: 10.5px; }
+.card-grupo { width: 100%; margin-top: 12px; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--branco); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 14px; color: var(--cinza); }
+.card-grupo div { flex: 1; }
+.card-grupo b { display: block; font-size: 13.5px; color: var(--grafite); font-weight: 600; }
+.card-grupo small { font-size: 11.5px; }
+.grupo-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--azul-bebe); color: var(--azul-profundo); display: grid; place-items: center; flex: none; }
+.card-convites { margin-top: 14px; background: var(--rosa-claro); border-radius: 16px; padding: 16px; }
+.card-convites h3 { color: var(--rosa); font-size: 17px; display: flex; gap: 8px; align-items: center; }
+.card-convites p { font-size: 13px; margin: 8px 0 0; line-height: 1.5; }
+.card-convites .btn { margin-top: 12px; }
+.ponto-novo { position: absolute; top: -2px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); border: 2px solid var(--branco); }
+
+/* Aba Cupons */
+.topo-aba { margin-top: 0; }
+.busca { display: flex; align-items: center; gap: 8px; background: var(--branco); border: 1.5px solid var(--linha); border-radius: 12px; padding: 0 12px; color: var(--cinza); }
+.busca input { border: 0; padding: 12px 0; }
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -18px 0; padding: 0 18px 4px; }
+.chips button { flex: none; background: var(--branco); border: 1px solid var(--linha); border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--grafite); }
+.chips button.on { background: var(--azul-profundo); border-color: var(--azul-profundo); color: var(--branco); }
+.linha-filtro { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; font-size: 13px; color: var(--cinza); }
+.linha-filtro button { background: var(--nevoa); border: 0; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; color: var(--grafite); }
+.linha-filtro button.on { background: var(--azul-bebe); }
+.lista-cupons { display: flex; flex-direction: column; gap: 10px; }
+.cupom-card { background: var(--branco); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; }
+.cupom-card.destaque { border: 2px solid var(--rosa); }
+.cupom-linha { width: 100%; display: flex; gap: 10px; align-items: flex-start; background: none; border: 0; padding: 0; text-align: left; color: var(--grafite); }
+.cupom-txt { flex: 1; }
+.cupom-txt b { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.cupom-txt small { font-size: 12px; color: var(--cinza); }
+.cupom-valor { font-family: var(--fonte-titulo); font-weight: 500; font-size: 24px; white-space: nowrap; }
+.selo-novo { background: var(--rosa); color: var(--branco); font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 99px; }
+.estoque { margin-top: 10px; }
+.rosa-prog { margin: 0 0 6px; }
+.rosa-prog span { background: var(--rosa); }
+.estoque-txt { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--cinza); }
+.validade { display: inline-block; margin-top: 10px; background: #fff3c4; color: #7a5d00; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+.cupom-aberto { margin-top: 12px; }
+.cupom-aberto .btn { margin-top: 12px; }
+
+/* Computador */
+.modo-pc .grade-kits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modo-pc .cupom-mini { flex: none; }
+.modo-pc .lista-cupons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.modo-pc .chips { margin: 12px 0 0; padding: 0; flex-wrap: wrap; }
+.modo-pc .busca { max-width: 520px; }
