@@ -4,6 +4,7 @@ import { BrowserRouter, MemoryRouter, Link, Navigate, Route, Routes, useLocation
 import { PerfilProvider } from './estado'
 import { Codigo, Dados, Entrar, Fase, Marcas, Senha, Termos } from './telas/Onboarding'
 import { Inicio } from './telas/Inicio'
+import { LoginCodigo, LoginNovaSenha, LoginSenha } from './telas/Login'
 import { Decisoes } from './telas/Decisoes'
 import './estilo.css'
 
@@ -29,7 +30,7 @@ function Moldura({ children }: { children: React.ReactNode }) {
             <button className={modo === 'computador' ? 'on' : ''} onClick={() => escolher('computador')}>Computador</button>
           </span>
         )}
-        <span>Versão de teste · {pathname.startsWith('/inicio') ? 'Início' : 'Cadastro'}</span>
+        <span>Versão de teste · {pathname.startsWith('/inicio') ? 'Início' : pathname.startsWith('/entrar') ? 'Login' : 'Cadastro'}</span>
       </div>
       <div className="celular">{children}</div>
     </div>
@@ -48,6 +49,9 @@ function App() {
       <Route path="/cadastro/termos" element={<Moldura><Termos /></Moldura>} />
       <Route path="/cadastro/fase" element={<Moldura><Fase /></Moldura>} />
       <Route path="/cadastro/marcas" element={<Moldura><Marcas /></Moldura>} />
+      <Route path="/entrar/senha" element={<Moldura><LoginSenha /></Moldura>} />
+      <Route path="/entrar/esqueci" element={<Moldura><LoginCodigo /></Moldura>} />
+      <Route path="/entrar/nova-senha" element={<Moldura><LoginNovaSenha /></Moldura>} />
       <Route path="/inicio/socia" element={<Moldura><Inicio tipo="socia" /></Moldura>} />
       <Route path="/inicio/gratuita" element={<Moldura><Inicio tipo="gratuita" /></Moldura>} />
       <Route path="/inicio/convidada" element={<Moldura><Inicio tipo="convidada" /></Moldura>} />

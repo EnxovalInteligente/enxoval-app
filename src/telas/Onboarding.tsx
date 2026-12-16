@@ -16,12 +16,13 @@ export function Entrar() {
   function google() {
     // Simulação: o Google devolve nome e e-mail já confirmados.
     atualizar({ metodo: 'google', email: 'mariana.costa@gmail.com', nome: 'Mariana Costa' })
-    nav('/cadastro/dados')
+    // Com conta: o Google acha a conta pelo e-mail e entra direto no Início.
+    nav(perfil.temConta ? '/inicio/socia' : '/cadastro/dados')
   }
   function continuar() {
     if (!emailValido(email)) return setErro('Confira o e-mail digitado.')
     atualizar({ metodo: 'email', email: email.trim().toLowerCase() })
-    nav('/cadastro/senha')
+    nav(perfil.temConta ? '/entrar/senha' : '/cadastro/senha')
   }
 
   useEffect(() => { zerar() }, []) // cada teste começa do zero
@@ -41,10 +42,20 @@ export function Entrar() {
         onKeyDown={(e) => e.key === 'Enter' && continuar()} />
       {erro && <p className="erro">{erro}</p>}
       <button className="btn" onClick={continuar}>Continuar</button>
-      <label className="simula">
-        <input type="checkbox" checked={perfil.clienteAtual} onChange={(e) => atualizar({ clienteAtual: e.target.checked })} />
-        <span><b>Teste:</b> simular que este e-mail já é cliente do curso (vira fundadora)</span>
-      </label>
+      <fieldset className="simula">
+        <legend><b>Teste:</b> este e-mail é de quem?</legend>
+        {([
+          ['nova', 'Mãe nova, sem conta', false, false],
+          ['cliente', 'Cliente do curso, ainda sem conta no app (vira fundadora)', true, false],
+          ['conta', 'Já tem conta no app (vai para "Digite sua senha")', true, true],
+        ] as const).map(([id, txt, cli, conta]) => (
+          <label key={id}>
+            <input type="radio" name="simula" checked={perfil.clienteAtual === cli && perfil.temConta === conta}
+              onChange={() => atualizar({ clienteAtual: cli, temConta: conta })} />
+            <span>{txt}</span>
+          </label>
+        ))}
+      </fieldset>
       <nav className="rodape-legal">
         <a href="#" onClick={(e) => e.preventDefault()}>Termos</a>
         <span>·</span>

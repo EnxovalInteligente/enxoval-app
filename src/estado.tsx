@@ -7,6 +7,7 @@ export type Perfil = {
   email: string
   metodo: 'google' | 'email' | ''
   clienteAtual: boolean // simula "e-mail já está na base de clientes" => fundadora
+  temConta: boolean // simula "e-mail já tem conta no app" => vai para o login
   nome: string
   celular: string
   uf: string
@@ -20,7 +21,7 @@ export type Perfil = {
 }
 
 export const PERFIL_VAZIO: Perfil = {
-  email: '', metodo: '', clienteAtual: false, nome: '', celular: '', uf: '', cidade: '',
+  email: '', metodo: '', clienteAtual: false, temConta: false, nome: '', celular: '', uf: '', cidade: '',
   aceiteTermos: false, aceiteSaude: false, aceiteMarketing: false, momento: '', data: '', marcas: [],
 }
 
