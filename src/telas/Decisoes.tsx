@@ -19,6 +19,8 @@ const SECOES: Secao[] = [
       { status: 'pend', texto: 'Endereço app.enxovalinteligente.com.br: o DNS está na Cloudflare da agência. Pedir à agência acesso de Super Administrator. Até lá, os testes usam o link da Vercel.' },
       { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
       { status: 'ok', texto: 'Por enquanto as telas usam dados de exemplo e não gravam nada no Supabase.' },
+      { status: 'ok', texto: 'Regra: a mãe precisa ter ótima experiência no celular e no computador. Toda decisão que afete uma das duas é levada à Elisa.' },
+      { status: 'ok', texto: 'Identidade visual oficial (16/12): 8 cores, Fraunces nos títulos (no lugar da Recoleta até confirmar a licença web), Montserrat no texto e Caveat na nota da Elisa.' },
     ],
   },
   {
@@ -34,6 +36,7 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Google ou e-mail e senha. Pelo Google pula senha e código.' },
       { status: 'ok', texto: 'Cidade: escolher o estado e depois a cidade da lista de temperaturas (como hoje), não texto livre.' },
       { status: 'ok', texto: 'Quem já é cliente termina o cadastro como fundadora.' },
+      { status: 'ok', texto: 'Tela de entrada sem o link "Conheça o clube" e com rodapé discreto: Termos, Privacidade e Ajuda. CNPJ, razão social e contato completos ficam em Ajustes > Sobre.' },
       { status: 'prop', texto: 'Se ela não autorizar o uso da data (dado de saúde), o app mostra a lista completa sem filtrar pela fase, e oferece autorizar depois.' },
       { status: 'prop', texto: 'Senha: além de 8 caracteres com letras e números, conferir se as duas senhas são iguais (incluído no teste).' },
       { status: 'pend', texto: 'Texto dos Termos de Uso e da Política de Privacidade (revisão de advogado LGPD, porque a data da gestação é dado de saúde).' },
@@ -93,7 +96,7 @@ const SECOES: Secao[] = [
   {
     num: '09', titulo: 'Marca e nome do clube', estado: 'Em aberto',
     linhas: [
-      { status: 'pend', texto: 'Logo final (sem estrela, com coração ou só "enxoval"). As telas usam a logo sem estrela, marinho e rosa.' },
+      { status: 'pend', texto: 'Logo final (sem estrela, com coração ou só "enxoval"). As telas usam a logo sem estrela.' },
       { status: 'pend', texto: 'Nome do clube: "Clube do Bebê" está bloqueado no INPI na classe 35.' },
     ],
   },

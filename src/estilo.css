@@ -206,3 +206,6 @@ input:disabled, select:disabled { background: #eef1f4; color: var(--cinza); }
 .cupom small { color: var(--cinza); font-size: 12px; }
 .cupom .desconto { font-family: var(--fonte-titulo); color: var(--rosa); font-size: 34px; line-height: 1.1; margin: 4px 0 8px; }
 .cupom .codigo-pilula { display: inline-block; background: var(--rosa-bebe); color: var(--grafite); font-weight: 700; letter-spacing: .06em; padding: 6px 14px; border-radius: 10px; }
+.rodape-legal { display: flex; justify-content: center; gap: 8px; margin-top: auto; padding-top: 28px; font-size: 12px; color: var(--cinza); }
+.rodape-legal a { color: var(--cinza); font-weight: 500; }
+.tela { flex: 1; }
