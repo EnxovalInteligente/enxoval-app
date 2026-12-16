@@ -39,6 +39,7 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Quem já é cliente termina o cadastro como fundadora.' },
       { status: 'ok', texto: 'Os 27 estados pelo nome e depois a cidade, sempre em lista: a base de temperaturas tem todos os municípios de todos os estados. O teste já usa as cidades da planilha base 2025.' },
       { status: 'ok', texto: 'Tela de entrada sem o link "Conheça o clube" e com rodapé discreto: Termos, Privacidade e Ajuda. CNPJ, razão social e contato completos ficam em Ajustes > Sobre.' },
+      { status: 'ok', texto: 'Fase: pede a data completa (prevista ou de nascimento), para mostrar as semanas exatas. Consentimento: "Usar a data prevista do nascimento para montar a lista. É dado de saúde; dá para apagar quando quiser." Marketing: "Receber descontos por e-mail e WhatsApp".' },
       { status: 'prop', texto: 'Se ela não autorizar o uso da data (dado de saúde), o app mostra a lista completa sem filtrar pela fase, e oferece autorizar depois.' },
       { status: 'prop', texto: 'Senha: além de 8 caracteres com letras e números, conferir se as duas senhas são iguais (incluído no teste).' },
       { status: 'pend', texto: 'Texto dos Termos de Uso e da Política de Privacidade (revisão de advogado LGPD, porque a data da gestação é dado de saúde).' },
