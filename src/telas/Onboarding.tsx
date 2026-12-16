@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Check, Icone, Logo, Progresso, Tela, Voltar } from '../comum'
 import { calcularFase, usePerfil } from '../estado'
-import { CIDADES_POR_ESTADO, MARCAS } from '../dados/exemplo'
+import { CIDADES_POR_ESTADO, ESTADOS, MARCAS } from '../dados/exemplo'
 
 const emailValido = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim())
 
@@ -140,11 +140,12 @@ export function Dados() {
   const { perfil, atualizar } = usePerfil()
   const [tocou, setTocou] = useState(false)
   const cel = perfil.celular.replace(/\D/g, '')
+  const cidades = CIDADES_POR_ESTADO[perfil.uf] || []
   const erros = {
     nome: perfil.nome.trim().split(/\s+/).length < 2 ? 'Escreva nome e sobrenome.' : '',
     celular: cel.length !== 11 || cel[2] !== '9' ? 'Celular com DDD, 11 números.' : '',
     uf: !perfil.uf ? 'Escolha o estado.' : '',
-    cidade: !perfil.cidade ? 'Escolha a cidade.' : '',
+    cidade: !perfil.cidade.trim() ? 'Escolha a cidade.' : '',
   }
   const ok = !Object.values(erros).some(Boolean)
   return (
@@ -161,24 +162,25 @@ export function Dados() {
       <input inputMode="tel" autoComplete="tel" placeholder="(51) 90000-0000" value={perfil.celular}
         onChange={(e) => atualizar({ celular: mascaraCelular(e.target.value) })} />
       {tocou && erros.celular && <p className="erro">{erros.celular}</p>}
-      <div className="lado">
-        <div style={{ flex: '0 0 96px' }}>
-          <label>Estado</label>
-          <select value={perfil.uf} onChange={(e) => atualizar({ uf: e.target.value, cidade: '' })}>
-            <option value="">UF</option>
-            {Object.keys(CIDADES_POR_ESTADO).map((uf) => <option key={uf}>{uf}</option>)}
-          </select>
-        </div>
-        <div style={{ flex: 1 }}>
-          <label>Cidade</label>
-          <select value={perfil.cidade} disabled={!perfil.uf} onChange={(e) => atualizar({ cidade: e.target.value })}>
-            <option value="">{perfil.uf ? 'Escolha a cidade' : 'Escolha o estado antes'}</option>
-            {(CIDADES_POR_ESTADO[perfil.uf] || []).map((c) => <option key={c}>{c}</option>)}
-          </select>
-        </div>
-      </div>
+      <label>Estado</label>
+      <select value={perfil.uf} onChange={(e) => atualizar({ uf: e.target.value, cidade: '' })}>
+        <option value="">Escolha o estado</option>
+        {ESTADOS.map(([uf, nome]) => <option key={uf} value={uf}>{nome}</option>)}
+      </select>
+      <label>Cidade</label>
+      {perfil.uf && !cidades.length ? (
+        <>
+          <input placeholder="Digite a sua cidade" value={perfil.cidade} onChange={(e) => atualizar({ cidade: e.target.value })} />
+          <p className="nota">Ainda não temos as temperaturas das cidades desse estado. Digite a sua cidade que a gente cadastra e avisa você.</p>
+        </>
+      ) : (
+        <select value={perfil.cidade} disabled={!perfil.uf} onChange={(e) => atualizar({ cidade: e.target.value })}>
+          <option value="">{perfil.uf ? 'Escolha a cidade' : 'Escolha o estado antes'}</option>
+          {cidades.map((c) => <option key={c}>{c}</option>)}
+        </select>
+      )}
       {tocou && (erros.uf || erros.cidade) && <p className="erro">{erros.uf || erros.cidade}</p>}
-      <p className="nota">Não achou sua cidade? <a href="#" onClick={(e) => e.preventDefault()}>Escolha a mais próxima e avise a gente</a>. A lista vem das cidades com temperatura cadastrada.</p>
+      {(!perfil.uf || cidades.length > 0) && <p className="nota">Não achou sua cidade? <a href="#" onClick={(e) => e.preventDefault()}>Escolha a mais próxima e avise a gente</a>. A lista vem das cidades com temperatura cadastrada.</p>}
       <button className="btn" onClick={() => { setTocou(true); if (ok) nav('/cadastro/termos') }}>Continuar</button>
     </Tela>
   )

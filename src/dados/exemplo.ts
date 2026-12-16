@@ -2,6 +2,18 @@
 // Quando a parte de banco for aprovada, cada lista abaixo passa a ser lida
 // das tabelas reais (ex.: cidades de temperaturas_cidades).
 
+export const ESTADOS: [string, string][] = [
+  ['AC', 'Acre'], ['AL', 'Alagoas'], ['AP', 'Amapá'], ['AM', 'Amazonas'], ['BA', 'Bahia'],
+  ['CE', 'Ceará'], ['DF', 'Distrito Federal'], ['ES', 'Espírito Santo'], ['GO', 'Goiás'],
+  ['MA', 'Maranhão'], ['MT', 'Mato Grosso'], ['MS', 'Mato Grosso do Sul'], ['MG', 'Minas Gerais'],
+  ['PA', 'Pará'], ['PB', 'Paraíba'], ['PR', 'Paraná'], ['PE', 'Pernambuco'], ['PI', 'Piauí'],
+  ['RJ', 'Rio de Janeiro'], ['RN', 'Rio Grande do Norte'], ['RS', 'Rio Grande do Sul'],
+  ['RO', 'Rondônia'], ['RR', 'Roraima'], ['SC', 'Santa Catarina'], ['SP', 'São Paulo'],
+  ['SE', 'Sergipe'], ['TO', 'Tocantins'],
+]
+
+// Exemplo: no app real, as cidades vêm de temperaturas_cidades.
+// Estados sem nenhuma cidade aqui simulam "estado ainda sem cidade na base".
 export const CIDADES_POR_ESTADO: Record<string, string[]> = {
   BA: ['Feira de Santana', 'Salvador'],
   DF: ['Brasília'],
