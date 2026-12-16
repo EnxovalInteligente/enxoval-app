@@ -199,7 +199,7 @@ export function Termos() {
         </label>
         <label className="caixa">
           <input type="checkbox" checked={perfil.aceiteMarketing} onChange={(e) => atualizar({ aceiteMarketing: e.target.checked })} />
-          <span>Receber novidades e ofertas por e-mail e WhatsApp</span>
+          <span>Receber descontos por e-mail e WhatsApp</span>
         </label>
       </div>
       <button className="btn" disabled={!perfil.aceiteTermos} onClick={() => nav('/cadastro/fase')}>Continuar</button>
