@@ -180,7 +180,6 @@ export function Dados() {
         </select>
       )}
       {tocou && (erros.uf || erros.cidade) && <p className="erro">{erros.uf || erros.cidade}</p>}
-      {(!perfil.uf || cidades.length > 0) && <p className="nota">Não achou sua cidade? <a href="#" onClick={(e) => e.preventDefault()}>Escolha a mais próxima e avise a gente</a>. A lista vem das cidades com temperatura cadastrada.</p>}
       <button className="btn" onClick={() => { setTocou(true); if (ok) nav('/cadastro/termos') }}>Continuar</button>
     </Tela>
   )
