@@ -7,7 +7,7 @@ import logo from '../img/logo.png'
 type Linha = { status: 'ok' | 'pend' | 'prop'; texto: string }
 type Secao = { num: string; titulo: string; estado: string; telas?: { nome: string; para: string }[]; linhas: Linha[] }
 
-const ATUALIZADO = '16/12/2026'
+const ATUALIZADO = '17/12/2026'
 
 const SECOES: Secao[] = [
   {
@@ -17,7 +17,7 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Hospedagem na Vercel (conta da Elisa) e código no GitHub (enxoval-app). No ar desde 16/12 em enxoval-app-navy.vercel.app; cada mudança publica sozinha.' },
       { status: 'ok', texto: 'Mesmo Supabase de hoje. Alunas atuais entram com a conta que já têm, sem importação.' },
       { status: 'pend', texto: 'Endereço app.enxovalinteligente.com.br: o DNS está na Cloudflare da agência. Pedir à agência acesso de Super Administrator. Até lá, os testes usam o link da Vercel.' },
-      { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
+      { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"; preço e link das ofertas só saem do banco para sócias; contagem de cópias dos cupons). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
       { status: 'pend', texto: 'Plataforma de pagamento do clube: continuar na Hotmart ou mudar (16/12, em aberto; Asaas recomendado, Stripe como plano B). O app não fica preso à Hotmart: ele só consulta um "status da assinatura" (ativa, cancelada, vencida), preenchido por um conector de cada plataforma. Trocar de plataforma = trocar só o conector.' },
       { status: 'ok', texto: 'Por enquanto as telas usam dados de exemplo e não gravam nada no Supabase.' },
       { status: 'ok', texto: 'Regra: a mãe precisa ter ótima experiência no celular e no computador. Toda decisão que afete uma das duas é levada à Elisa.' },
@@ -78,8 +78,11 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Estoque do queimão e dos cupons (16/12): o app conta quantas sócias copiaram o código e a equipe ajusta à mão no painel.' },
       { status: 'ok', texto: 'Convites de fundadora (16/12): ficam para a 2ª etapa, junto do convite de 15%. Cada sócia ganha um link com código e, quando a amiga assina, o cupom extra é liberado.' },
       { status: 'prop', texto: 'Grupo da fase: link cadastrado no painel admin para cada fase, trocado à mão quando o grupo enche (como hoje os grupos por mês da DPP). É simples.' },
-      { status: 'pend', texto: '"Você economizaria até R$" na gratuita: precisa de preço de referência por item no catálogo (painel admin).' },
-      { status: 'pend', texto: 'Convite com cupom de 15% válido por 48h: sugerido para uma 2ª etapa, sem resposta ainda.' },
+      { status: 'ok', texto: 'Início gratuito em 5 partes (desenhos de 17/12): 1 planilha liberada, "Meu enxoval" com as 10 categorias como no site de hoje, salvando na mesma lista da sócia (a planilha é a porta de entrada grátis do clube); 2 card "Você economizaria até R$", sempre escrito como estimativa; 3 vitrine bloqueada, ofertas com cadeado e preço borrado com "Preço para sócias", e Cupons e Ofertas com cadeado na barra; 4 folha de vantagens; 5 convidada com cupom de 15%.' },
+      { status: 'ok', texto: 'Folha de vantagens: abre por cima da tela atual (não é tela separada) em "Quero ser sócia", nas abas Cupons e Ofertas, no botão de assinar da carteirinha, numa oferta bloqueada e no Avaliar do Fórum. O botão leva ao checkout da plataforma de pagamento (ainda em aberto) e a camada de status da assinatura libera o acesso de sócia quando a compra é aprovada.' },
+      { status: 'ok', texto: 'Vitrine bloqueada: para quem não é sócia, o servidor manda só foto, marca e nome. Preço e link nunca saem do banco, não ficam só escondidos na tela. Entra no plano do banco.' },
+      { status: 'pend', texto: '"Você economizaria até R$" na gratuita: soma, nos itens ainda não comprados, o desconto dos cupons das marcas do clube. Precisa de preço de referência por item no catálogo (painel admin); até lá aparece R$ 000.' },
+      { status: 'ok', texto: 'Convidada com cupom de 15% (desenho de 17/12), tela pronta mas fica para a 2ª etapa: faixa amarela logo abaixo do topo, "Cupom de 15% disponível" com contador, só no Início, só para conta gratuita que entrou por link de convite e ainda não assinou. Assinar abre o checkout com os 15% aplicados; a faixa some depois que ela assina.' },
       { status: 'pend', texto: 'Preço do clube (aparece como R$ 00/mês).' },
     ],
   },

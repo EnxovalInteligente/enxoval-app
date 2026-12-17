@@ -227,7 +227,7 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
             <section className="card-escuro chamada">
               <small>Na sua lista, com os cupons do clube</small>
               <h3>Você economizaria até R$ 000 nos itens que faltam</h3>
-              <small>Cálculo pelos 51 itens que faltam</small>
+              <small>Estimativa pelos 51 itens que faltam, com os cupons das marcas do clube</small>
               <button className="btn btn-branco" onClick={() => setFolha(true)}>Quero ser sócia</button>
             </section>
             </div>
@@ -242,7 +242,7 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
                     <small className="marca-nome">{o.marca.toUpperCase()}</small>
                     <p>{o.nome}</p>
                     <p className="preco borrado"><b>R$ •••,••</b></p>
-                    <small>Só para sócias</small>
+                    <small>Preço para sócias</small>
                   </div>
                 </article>
               ))}
