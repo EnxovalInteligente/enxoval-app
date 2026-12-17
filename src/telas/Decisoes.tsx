@@ -18,7 +18,7 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Mesmo Supabase de hoje. Alunas atuais entram com a conta que já têm, sem importação.' },
       { status: 'pend', texto: 'Endereço app.enxovalinteligente.com.br: o DNS está na Cloudflare da agência. Pedir à agência acesso de Super Administrator. Até lá, os testes usam o link da Vercel.' },
       { status: 'prop', texto: 'Parte de banco (tabelas novas para consentimentos, marcas seguidas e assinatura do clube, e revisão das regras de acesso, porque hoje "ter conta" significa "pagou"). Vai como plano separado para a Elisa aprovar antes de mexer no Supabase de produção.' },
-      { status: 'pend', texto: 'Plataforma de pagamento do clube: continuar na Hotmart ou mudar (16/12, em aberto). O app não fica preso à Hotmart: ele só consulta um "status da assinatura" (ativa, cancelada, vencida), preenchido por um conector de cada plataforma. Trocar de plataforma = trocar só o conector.' },
+      { status: 'pend', texto: 'Plataforma de pagamento do clube: continuar na Hotmart ou mudar (16/12, em aberto; Asaas recomendado, Stripe como plano B). O app não fica preso à Hotmart: ele só consulta um "status da assinatura" (ativa, cancelada, vencida), preenchido por um conector de cada plataforma. Trocar de plataforma = trocar só o conector.' },
       { status: 'ok', texto: 'Por enquanto as telas usam dados de exemplo e não gravam nada no Supabase.' },
       { status: 'ok', texto: 'Regra: a mãe precisa ter ótima experiência no celular e no computador. Toda decisão que afete uma das duas é levada à Elisa.' },
       { status: 'ok', texto: 'DECIDIDO 16/12: no computador, layout próprio: menu lateral no lugar da barra de baixo e conteúdo em colunas; cadastro em cartão no centro. Já dá para ver nas telas (botão "Ver como: Computador" no topo).' },
@@ -122,7 +122,7 @@ const SECOES: Secao[] = [
   {
     num: '09', titulo: 'Marca e nome do clube', estado: 'Em aberto',
     linhas: [
-      { status: 'pend', texto: 'Logo final (sem estrela, com coração ou só "enxoval"). As telas usam a logo sem estrela.' },
+      { status: 'ok', texto: 'Logo em uso por enquanto (16/12): "enxoval inteligente" em azul, com coração rosa como pingo do primeiro "i" e pingo rosa claro no segundo. Já aplicada em todas as telas. Logo definitiva segue em aberto.' },
       { status: 'pend', texto: 'Nome do clube: "Clube do Bebê" está bloqueado no INPI na classe 35.' },
     ],
   },
