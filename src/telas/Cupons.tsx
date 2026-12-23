@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Icone } from '../comum'
 import { CUPONS, type Cupom } from '../dados/exemplo'
+import { dataBR, ler, MOTIVOS, pedirAjuda, pegarCodigo, type Motivo } from '../dados/lotes'
 import { BarraInferior, Cabecalho } from './Inicio'
 
 // Aba Cupons da sócia. "Ver cupom" no Início abre aqui já no cupom escolhido (?c=id).
@@ -14,23 +15,32 @@ export function Cupons() {
   const [porPrazo, setPorPrazo] = useState(true)
   const [aberto, setAberto] = useState<string | null>(escolhido)
   const [copiado, setCopiado] = useState('')
+  const [base, setBase] = useState(ler)
+  const [ajuda, setAjuda] = useState<string | null>(null)
+  const atualizar = () => setBase(ler())
   const refs = useRef<Record<string, HTMLElement | null>>({})
 
-  const marcas = ['Todas', ...Array.from(new Set(CUPONS.map((c) => c.marca)))]
+  // Cupons no ar = lotes liberados no painel (os de exemplo e os que a Elisa subir no teste)
+  const todos: Cupom[] = useMemo(() => base.lotes.filter((l) => l.status !== 'teste' && l.status !== 'vencido').map((l) => {
+    const ex = CUPONS.find((c) => c.id === l.id)
+    if (ex) return ex
+    const horas = Math.max(1, Math.round((new Date(l.validade + 'T23:59').getTime() - Date.now()) / 36e5))
+    return { id: l.id, marca: l.marca, sigla: l.sigla, onde: l.onde || 'Em toda a loja', valor: l.desconto, validade: `Vale até ${dataBR(l.validade)}`, horas, novo: true }
+  }), [base])
+  const marcas = ['Todas', ...Array.from(new Set(todos.map((c) => c.marca)))]
   const lista = useMemo(() => {
-    let l = CUPONS.filter((c) => (marca === 'Todas' || c.marca === marca) && c.marca.toLowerCase().includes(busca.trim().toLowerCase()))
+    let l = todos.filter((c) => (marca === 'Todas' || c.marca === marca) && c.marca.toLowerCase().includes(busca.trim().toLowerCase()))
     if (porPrazo) l = [...l].sort((a, b) => a.horas - b.horas)
     return l
-  }, [busca, marca, porPrazo])
+  }, [todos, busca, marca, porPrazo])
 
   useEffect(() => {
     if (escolhido) refs.current[escolhido]?.scrollIntoView({ block: 'center' })
   }, [escolhido])
 
-  async function copiar(c: Cupom) {
-    const codigo = codigoDe(c)
+  async function copiar(id: string, codigo: string) {
     try { await navigator.clipboard.writeText(codigo) } catch { /* sem área de transferência */ }
-    setCopiado(c.id)
+    setCopiado(id)
     setTimeout(() => setCopiado(''), 2000)
   }
 
@@ -59,33 +69,92 @@ export function Cupons() {
                 <div className="cupom-txt"><b>{c.marca}{c.novo && <span className="selo-novo">Novo</span>}</b><small>{c.onde}</small></div>
                 <strong className="cupom-valor">{c.valor}</strong>
               </button>
-              {c.total && (
-                <div className="estoque">
-                  <div className="barra-prog rosa-prog"><span style={{ width: `${(100 * (c.resgatados || 0)) / c.total}%` }} /></div>
-                  <div className="estoque-txt"><span><b className="rosa">{c.resgatados}</b> de {c.total} já resgatados</span><span>Quando acabar, acaba</span></div>
-                </div>
-              )}
+              {(() => {
+                const l = base.lotes.find((x) => x.id === c.id)
+                if (!l) return null
+                const total = l.codigos.length + l.entregues.length
+                return (
+                  <div className="estoque">
+                    <div className="barra-prog rosa-prog"><span style={{ width: `${(100 * l.entregues.length) / total}%` }} /></div>
+                    <div className="estoque-txt"><span><b className="rosa">{l.entregues.length}</b> de {total} já resgatados</span><span>Quando acabar, acaba</span></div>
+                  </div>
+                )
+              })()}
               <span className="validade">◷ {c.validade}</span>
-              {aberto === c.id && (
-                <div className="cupom cupom-aberto">
-                  <small>{c.marca} · {c.onde.toLowerCase()}</small>
-                  <div className="desconto">{c.valor} off</div>
-                  <span className="codigo-pilula">{codigoDe(c)}</span>
-                  <button className="btn btn-rosa" onClick={() => copiar(c)}>{copiado === c.id ? 'Código copiado' : 'Copiar código'}</button>
-                </div>
-              )}
+              {aberto === c.id && (() => {
+                const l = base.lotes.find((x) => x.id === c.id)
+                const meu = base.meus[c.id]
+                return (
+                  <div className="cupom cupom-aberto">
+                    <small>{c.marca} · {c.onde.toLowerCase()}</small>
+                    <div className="desconto">{c.valor} off</div>
+                    {meu ? (
+                      <>
+                        <span className="codigo-pilula">{meu}</span>
+                        <small className="cupom-dica">Código só seu, de uso único. Vale uma compra no site da {c.marca}.</small>
+                        <button className="btn btn-rosa" onClick={() => copiar(c.id, meu)}>{copiado === c.id ? 'Código copiado' : 'Copiar código'}</button>
+                        <button className="btn-ajuda" onClick={() => setAjuda(c.id)}>Preciso de ajuda</button>
+                      </>
+                    ) : l && l.status === 'no-ar' && l.codigos.length ? (
+                      <>
+                        <small className="cupom-dica">Cada sócia recebe um código só dela, de uso único. Pegue quando for comprar.</small>
+                        <button className="btn btn-rosa" onClick={() => { pegarCodigo(c.id); atualizar() }}>Pegar meu código</button>
+                      </>
+                    ) : (
+                      <small className="cupom-dica">{l && !l.codigos.length ? 'Os códigos deste cupom acabaram.' : 'Este cupom está pausado por um momento. Volte mais tarde.'}</small>
+                    )}
+                  </div>
+                )
+              })()}
             </article>
           ))}
           {!lista.length && <p className="nota">Nenhum cupom dessa marca no ar agora.</p>}
         </div>
       </main>
       <BarraInferior bloqueado={false} abrirVantagens={() => nav('/inicio/vantagens')} ativo="cupons" />
+      {ajuda && <FolhaAjuda loteId={ajuda} fechar={() => { setAjuda(null); atualizar() }} />}
     </div>
   )
 }
 
-function codigoDe(c: Cupom) {
-  return c.marca.split(' ')[0].toUpperCase().slice(0, 8) + c.valor.replace(/\D/g, '')
+// "Preciso de ajuda": a sócia conta o que houve; o pedido vai para o painel (Cupons > Pedidos de ajuda)
+// já com a marca e o código, e o suporte responde.
+function FolhaAjuda({ loteId, fechar }: { loteId: string; fechar: () => void }) {
+  const b = ler()
+  const l = b.lotes.find((x) => x.id === loteId)!
+  const [motivo, setMotivo] = useState<Motivo | ''>('')
+  const [texto, setTexto] = useState('')
+  const [enviado, setEnviado] = useState(false)
+  return (
+    <div className="veu" onClick={fechar}>
+      <div className="folha" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Preciso de ajuda">
+        <div className="folha-topo">
+          <h2>{enviado ? 'Pedido enviado' : 'Precisa de ajuda?'}</h2>
+          <button className="fechar" onClick={fechar} aria-label="Fechar"><Icone nome="x" tam={18} /></button>
+        </div>
+        {enviado ? (
+          <>
+            <p className="sub">Recebemos o seu pedido sobre o cupom da {l.marca}. A nossa equipe vai te responder pelo WhatsApp.</p>
+            <button className="btn" onClick={fechar}>Voltar aos cupons</button>
+          </>
+        ) : (
+          <>
+            <p className="sub">Vamos mandar para o nosso suporte junto com a marca e o seu código: <b>{l.marca} · {b.meus[loteId]}</b></p>
+            <div className="motivos">
+              {(Object.keys(MOTIVOS) as Motivo[]).map((m) => (
+                <label key={m} className={`motivo ${motivo === m ? 'on' : ''}`}>
+                  <input type="radio" name="motivo" checked={motivo === m} onChange={() => setMotivo(m)} />{MOTIVOS[m]}
+                </label>
+              ))}
+            </div>
+            <label htmlFor="ajuda-txt">Quer contar mais? (opcional)</label>
+            <textarea id="ajuda-txt" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Ex.: colei no carrinho e apareceu cupom inválido" />
+            <button className="btn btn-rosa" disabled={!motivo} onClick={() => { pedirAjuda(loteId, motivo as Motivo, texto.trim()); setEnviado(true) }}>Enviar para o suporte</button>
+          </>
+        )}
+      </div>
+    </div>
+  )
 }
 
 // Abas ainda não construídas

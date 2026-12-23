@@ -7,7 +7,7 @@ import logo from '../img/logo.png'
 type Linha = { status: 'ok' | 'pend' | 'prop'; texto: string }
 type Secao = { num: string; titulo: string; estado: string; telas?: { nome: string; para: string }[]; linhas: Linha[] }
 
-const ATUALIZADO = '17/12/2026'
+const ATUALIZADO = '23/12/2026'
 
 const SECOES: Secao[] = [
   {
@@ -87,9 +87,15 @@ const SECOES: Secao[] = [
     ],
   },
   {
-    num: '03', titulo: 'Cupons e ofertas', estado: 'A construir',
+    num: '03', titulo: 'Cupons e ofertas', estado: 'Cupons prontos para testar; Ofertas a construir',
+    telas: [
+      { nome: 'Cupons da sócia (pegar código e "Preciso de ajuda")', para: '/cupons?c=riachuelo30' },
+    ],
     linhas: [
       { status: 'ok', texto: 'Cupons por marca com quantidade e prazo. Ofertas só para sócias; gratuita vê vitrine sem preço e sem link.' },
+      { status: 'ok', texto: 'Código individual de uso único (23/12): a sócia toca em "Pegar meu código" e recebe um código só dela, um por marca em cada lote, com o aviso "Pegue quando for comprar". O código entregue não volta para a fila, porque o app não sabe se ele foi usado no site da marca. Contra falta: pedir à marca códigos de sobra (gerar código não custa nada para ela) e lote novo todo mês.' },
+      { status: 'ok', texto: 'Botão "Preciso de ajuda" (23/12) no cupom já pego: a sócia escolhe o que aconteceu (código inválido, desconto diferente, código já usado, outra coisa) e pode escrever mais. O pedido chega ao painel já com a marca, o código e o nome dela. Sem troca nem pausa automática por enquanto: o suporte resolve.' },
+      { status: 'pend', texto: 'Por onde o suporte responde a sócia: recomendo registrar no painel (como está) e responder pelo WhatsApp de suporte, como já é feito hoje. Falta o número do suporte e o prazo de resposta que pode ser prometido na tela.' },
     ],
   },
   {
@@ -117,9 +123,19 @@ const SECOES: Secao[] = [
     ],
   },
   {
-    num: '08', titulo: 'Painel admin (computador)', estado: 'A construir',
+    num: '08', titulo: 'Painel admin (computador)', estado: 'Módulo Cupons pronto para testar',
+    telas: [
+      { nome: 'Painel: Cupons', para: '/admin/cupons' }, { nome: 'Novo lote de códigos', para: '/admin/cupons/novo' },
+      { nome: 'Pedidos de ajuda', para: '/admin/cupons?aba=ajuda' },
+    ],
     linhas: [
       { status: 'ok', texto: 'Para a equipe: marcas, cupons, ofertas, catálogo e moderação.' },
+      { status: 'ok', texto: 'Módulo Cupons (23/12): resumo (lotes no ar, códigos disponíveis, lotes acabando, pedidos abertos), lista de lotes com validade, códigos que restam e situação, e aviso para pedir mais à marca quando restam menos de 20%.' },
+      { status: 'ok', texto: 'Novo lote: marca, desconto, onde vale, validade e quantidade que a marca disse que mandou; sobe a planilha (CSV, modelo para baixar) ou cola os códigos. O app confere na hora: repetidos, códigos que já existiam em outro lote da marca, linhas que não parecem código, linhas vazias, quantidade diferente da informada e validade vencida. Dá para seguir só com os códigos bons.' },
+      { status: 'ok', texto: 'Teste antes de liberar: o lote nasce fora do ar; o painel mostra 3 códigos (início, meio e fim da planilha) para pôr no carrinho sem finalizar. Só libera quando os 3 funcionam. Depois dá para pausar e voltar a liberar.' },
+      { status: 'ok', texto: 'Pedidos de ajuda: lista com sócia, marca, código e o que aconteceu; o suporte pode "Dar outro código" (sai um novo do mesmo lote e aparece no app dela) ou "Marcar como resolvido".' },
+      { status: 'ok', texto: 'Página para a marca enviar a planilha sozinha: fica para depois do piloto. No piloto a marca manda a planilha e a equipe sobe no painel, com a mesma conferência.' },
+      { status: 'prop', texto: 'Planilha do Excel (.xlsx) direto, sem salvar como CSV: dá para incluir quando for para valer.' },
     ],
   },
   {

@@ -7,6 +7,7 @@ import { Inicio } from './telas/Inicio'
 import { Cupons, EmBreve } from './telas/Cupons'
 import { LoginCodigo, LoginNovaSenha, LoginSenha } from './telas/Login'
 import { Decisoes } from './telas/Decisoes'
+import { PainelCupons, PainelLote, PainelNovoLote } from './telas/Painel'
 import './estilo.css'
 
 // Build para pré-visualização fora da Vercel (sem URL própria): navegação em memória.
@@ -62,6 +63,10 @@ function App() {
       <Route path="/forum" element={<Moldura><EmBreve aba="forum" titulo="Fórum" /></Moldura>} />
       <Route path="/lista" element={<Moldura><EmBreve aba="lista" titulo="Minha lista" /></Moldura>} />
       <Route path="/clube" element={<Moldura><EmBreve aba="clube" titulo="Meu clube" /></Moldura>} />
+      <Route path="/admin" element={<Navigate to="/admin/cupons" replace />} />
+      <Route path="/admin/cupons" element={<PainelCupons />} />
+      <Route path="/admin/cupons/novo" element={<PainelNovoLote />} />
+      <Route path="/admin/cupons/:id" element={<PainelLote />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
