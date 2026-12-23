@@ -117,6 +117,9 @@ export function Cupons() {
   )
 }
 
+// WhatsApp de suporte (o mesmo do documento mestre e do hub)
+const WHATSAPP_SUPORTE = '5561991960000'
+
 // "Preciso de ajuda": a sócia conta o que houve; o pedido vai para o painel (Cupons > Pedidos de ajuda)
 // já com a marca e o código, e o suporte responde.
 function FolhaAjuda({ loteId, fechar }: { loteId: string; fechar: () => void }) {
@@ -135,6 +138,10 @@ function FolhaAjuda({ loteId, fechar }: { loteId: string; fechar: () => void }) 
         {enviado ? (
           <>
             <p className="sub">Recebemos o seu pedido sobre o cupom da {l.marca}. A nossa equipe vai te responder pelo WhatsApp.</p>
+            <a className="btn btn-rosa btn-link" target="_blank" rel="noreferrer"
+              href={`https://wa.me/${WHATSAPP_SUPORTE}?text=${encodeURIComponent(`Oi! Preciso de ajuda com o cupom da ${l.marca}. Código: ${b.meus[loteId]}. ${MOTIVOS[motivo as Motivo]}.${texto.trim() ? ' ' + texto.trim() : ''}`)}`}>
+              Falar agora no WhatsApp
+            </a>
             <button className="btn" onClick={fechar}>Voltar aos cupons</button>
           </>
         ) : (

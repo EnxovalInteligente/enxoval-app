@@ -95,7 +95,8 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Cupons por marca com quantidade e prazo. Ofertas só para sócias; gratuita vê vitrine sem preço e sem link.' },
       { status: 'ok', texto: 'Código individual de uso único (23/12): a sócia toca em "Pegar meu código" e recebe um código só dela, um por marca em cada lote, com o aviso "Pegue quando for comprar". O código entregue não volta para a fila, porque o app não sabe se ele foi usado no site da marca. Contra falta: pedir à marca códigos de sobra (gerar código não custa nada para ela) e lote novo todo mês.' },
       { status: 'ok', texto: 'Botão "Preciso de ajuda" (23/12) no cupom já pego: a sócia escolhe o que aconteceu (código inválido, desconto diferente, código já usado, outra coisa) e pode escrever mais. O pedido chega ao painel já com a marca, o código e o nome dela. Sem troca nem pausa automática por enquanto: o suporte resolve.' },
-      { status: 'pend', texto: 'Por onde o suporte responde a sócia: recomendo registrar no painel (como está) e responder pelo WhatsApp de suporte, como já é feito hoje. Falta o número do suporte e o prazo de resposta que pode ser prometido na tela.' },
+      { status: 'ok', texto: 'Suporte: o pedido fica registrado no painel e, depois de enviar, a sócia pode abrir o WhatsApp de suporte, (61) 99196-0000, com a mensagem pronta (marca, código e o que aconteceu).' },
+      { status: 'pend', texto: 'Prazo de resposta do suporte: a tela não promete prazo até a Elisa definir.' },
     ],
   },
   {

@@ -411,3 +411,4 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .95em; }
   .seta-tab { display: none; }
   .painel .faixa-teste { flex-wrap: wrap; }
 }
+.btn-link { display: block; text-align: center; color: #fff; }
