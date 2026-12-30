@@ -17,10 +17,9 @@ export const ESTADOS: [string, string][] = [
 import cidades from './cidades.json'
 export const CIDADES_POR_ESTADO: Record<string, string[]> = cidades
 
+// Marcas parceiras já confirmadas (30/12/2026). Descontos, preços e códigos abaixo são de exemplo.
 export const MARCAS = [
-  'Bebê Conforto Dorel', 'Burigotto', 'Chicco', 'Cia Malhas', 'Fisher-Price', 'Granado',
-  'Hering Kids', 'Kiddo', 'Lillo', 'Mustela', 'Pampili', 'Riachuelo',
-  'Safety 1st', 'Tip Top', 'Up Baby', 'Zara Home',
+  'Casulo de Anjo', 'Lolly', 'Lulli for babies', 'Maxi-Cosi', 'Safety 1st', 'UpaSlings', 'UVline',
 ]
 
 export const CATEGORIAS = [
@@ -39,9 +38,9 @@ export type Oferta = {
 }
 
 export const OFERTAS_SOCIAS: Oferta[] = [
-  { tipo: 'Queimão', marca: 'Dorel', nome: 'Bebê conforto [modelo]', preco: 649.9, de: 899.9, rodape: 'Restam 12 unidades' },
-  { tipo: 'Relâmpago', marca: 'Riachuelo', nome: 'Kit 5 bodies RN', preco: 79.9, de: 119.9, rodape: 'Acaba em 02:14:09', nota: 'não encolhe na lavagem' },
-  { tipo: 'Queimão', marca: 'Chicco', nome: 'Bomba de amamentação', preco: 289.9, de: 399.9, rodape: 'Restam 5 unidades' },
+  { tipo: 'Queimão', marca: 'Maxi-Cosi', nome: 'Bebê conforto [modelo]', preco: 649.9, de: 899.9, rodape: 'Restam 12 unidades' },
+  { tipo: 'Relâmpago', marca: 'UpaSlings', nome: 'Sling [modelo]', preco: 179.9, de: 239.9, rodape: 'Acaba em 02:14:09', nota: '[nota da Elisa]' },
+  { tipo: 'Queimão', marca: 'Safety 1st', nome: 'Kit segurança para casa [modelo]', preco: 89.9, de: 129.9, rodape: 'Restam 5 unidades' },
 ]
 
 export const PARA_SUA_FASE = [
@@ -56,16 +55,18 @@ export type Cupom = {
 }
 // Ordenados pelo que acaba primeiro (estoque ou prazo)
 export const CUPONS: Cupom[] = [
-  { id: 'dorel100', marca: 'Dorel', sigla: 'DO', onde: 'Em carrinhos e bebê conforto', valor: 'R$ 100', validade: 'Válido por mais 23h', horas: 23 },
-  { id: 'riachuelo30', marca: 'Riachuelo', sigla: 'RC', onde: 'Em bodies e macacões', valor: '30%', resgatados: 12, total: 50, validade: 'Válido por mais 48h', horas: 48, novo: true },
-  { id: 'loli15', marca: 'Loli', sigla: 'LO', onde: 'Em kits de banho', valor: '15%', validade: 'Válido por mais 6 dias', horas: 144 },
-  { id: 'riachuelo50', marca: 'Riachuelo', sigla: 'RC', onde: 'Em qualquer item da loja', valor: 'R$ 50', resgatados: 88, total: 100, validade: 'Válido por mais 5 dias', horas: 120 },
-  { id: 'singular20', marca: 'Singular Baby', sigla: 'SB', onde: 'Em enxoval de berço', valor: '20%', validade: 'Válido por mais 10 dias', horas: 240 },
+  { id: 'maxicosi100', marca: 'Maxi-Cosi', sigla: 'MC', onde: 'Em bebê conforto e cadeirinhas', valor: 'R$ 100', validade: 'Válido por mais 23h', horas: 23 },
+  { id: 'upaslings30', marca: 'UpaSlings', sigla: 'UP', onde: 'Em slings e carregadores', valor: '30%', resgatados: 12, total: 50, validade: 'Válido por mais 48h', horas: 48, novo: true },
+  { id: 'lolly15', marca: 'Lolly', sigla: 'LO', onde: 'Em toda a loja', valor: '15%', validade: 'Válido por mais 6 dias', horas: 144 },
+  { id: 'lulli50', marca: 'Lulli for babies', sigla: 'LB', onde: 'Em toda a loja', valor: 'R$ 50', resgatados: 88, total: 100, validade: 'Válido por mais 5 dias', horas: 120 },
+  { id: 'casulo20', marca: 'Casulo de Anjo', sigla: 'CA', onde: 'Em toda a loja', valor: '20%', validade: 'Válido por mais 10 dias', horas: 240 },
+  { id: 'uvline10', marca: 'UVline', sigla: 'UV', onde: 'Em roupas com proteção solar', valor: '10%', validade: 'Válido por mais 12 dias', horas: 288 },
+  { id: 'safety25', marca: 'Safety 1st', sigla: 'S1', onde: 'Em itens de segurança', valor: 'R$ 25', validade: 'Válido por mais 14 dias', horas: 336 },
 ]
 export const CUPONS_ACABANDO = [
-  { id: 'riachuelo30', marca: 'Riachuelo', sigla: 'RC', valor: '30% off', rodape: '38 restantes' },
-  { id: 'dorel100', marca: 'Dorel', sigla: 'DO', valor: 'R$ 100 off', rodape: 'Mais 23h' },
-  { id: 'riachuelo50', marca: 'Riachuelo', sigla: 'RC', valor: 'R$ 50 off', rodape: '12 restantes' },
+  { id: 'upaslings30', marca: 'UpaSlings', sigla: 'UP', valor: '30% off', rodape: '38 restantes' },
+  { id: 'maxicosi100', marca: 'Maxi-Cosi', sigla: 'MC', valor: 'R$ 100 off', rodape: 'Mais 23h' },
+  { id: 'lulli50', marca: 'Lulli for babies', sigla: 'LB', valor: 'R$ 50 off', rodape: '12 restantes' },
 ]
 export const KITS = [
   { nome: 'Kit maternidade', nota: 'esse kit eu aprovo!' },

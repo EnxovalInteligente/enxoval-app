@@ -21,7 +21,7 @@ function Painel({ titulo, acao, children }: { titulo: string; acao?: ReactNode; 
       <div className="faixa-teste">
         <Link to="/">← Decisões e telas</Link>
         <button className="zerar" onClick={() => { zerarTeste(); location.reload() }}>Recomeçar o teste</button>
-        <span>Versão de teste · Painel admin</span>
+        <span>Versão de teste · Painel admin · valores de exemplo</span>
       </div>
       <div className="painel-corpo">
         <aside className="painel-menu">
@@ -206,7 +206,7 @@ export function PainelNovoLote() {
         <section className="bloco">
           <h2>1. O cupom</h2>
           <label htmlFor="m">Marca</label>
-          <input id="m" list="marcas" value={marca} onChange={(e) => { setMarca(e.target.value); setConf(null) }} placeholder="Ex.: Riachuelo" />
+          <input id="m" list="marcas" value={marca} onChange={(e) => { setMarca(e.target.value); setConf(null) }} placeholder="Ex.: UpaSlings" />
           <datalist id="marcas">{MARCAS.map((m) => <option key={m} value={m} />)}</datalist>
           <div className="dupla">
             <div><label htmlFor="d">Desconto</label><input id="d" value={desconto} onChange={(e) => setDesconto(e.target.value)} placeholder="30% ou R$ 50" /></div>
@@ -226,7 +226,7 @@ export function PainelNovoLote() {
             {arquivo ? <>Arquivo: <b>{arquivo}</b> (trocar)</> : <>Escolher arquivo CSV</>}
           </label>
           <label htmlFor="t">Ou cole os códigos aqui</label>
-          <textarea id="t" rows={7} value={texto} onChange={(e) => { setTexto(e.target.value); setConf(null) }} placeholder={'RIAC-7K2M9Q\nRIAC-P3X8WD\n…'} />
+          <textarea id="t" rows={7} value={texto} onChange={(e) => { setTexto(e.target.value); setConf(null) }} placeholder={'UPAS-7K2M9Q\nUPAS-P3X8WD\n…'} />
           <button className="link-btn" onClick={() => { setTexto(planilhaExemplo(marca)); setArquivo(''); setConf(null); if (!informada) setInformada('20') }}>Teste: usar planilha com erros de exemplo</button>
           <button className="btn-painel grande" disabled={!pronto} onClick={() => setConf(conferir(texto, marca, Number(informada), validade))}>Conferir planilha</button>
         </section>

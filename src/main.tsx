@@ -32,7 +32,7 @@ function Moldura({ children }: { children: React.ReactNode }) {
             <button className={modo === 'computador' ? 'on' : ''} onClick={() => escolher('computador')}>Computador</button>
           </span>
         )}
-        <span>Versão de teste · {pathname.startsWith('/cadastro') ? 'Cadastro' : pathname.startsWith('/entrar') ? 'Login' : /\/inicio\/(gratuita|convidada)/.test(pathname) ? 'Conta gratuita' : 'Área da sócia'}</span>
+        <span>Versão de teste · {pathname.startsWith('/cadastro') ? 'Cadastro' : pathname.startsWith('/entrar') ? 'Login' : /\/inicio\/(gratuita|convidada)/.test(pathname) ? 'Conta gratuita' : 'Área da sócia'}{pathname.startsWith('/cadastro') || pathname.startsWith('/entrar') ? '' : ' · valores de exemplo'}</span>
       </div>
       <div className="celular">{children}</div>
     </div>

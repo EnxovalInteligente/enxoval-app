@@ -29,7 +29,7 @@ export const MOTIVOS: Record<Motivo, string> = {
   outro: 'Outra coisa',
 }
 export const SOCIA_TESTE = 'Mariana (você, no teste)'
-const CHAVE = 'enxoval-teste-cupons-v1'
+const CHAVE = 'enxoval-teste-cupons-v2'
 const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 function gerar(prefixo: string, n: number, semente: number) {

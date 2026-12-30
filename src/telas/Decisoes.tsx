@@ -14,6 +14,7 @@ const SECOES: Secao[] = [
     num: '00', titulo: 'Base e hospedagem', estado: 'No ar para teste',
     linhas: [
       { status: 'ok', texto: 'App fora do WordPress, no endereço app.enxovalinteligente.com.br. WordPress fica só para vendas, blog e captura.' },
+      { status: 'ok', texto: 'Marcas nos exemplos (30/12): só as parceiras já confirmadas: UpaSlings, Lolly, Maxi-Cosi, Safety 1st, UVline, Lulli for babies e Casulo de Anjo. Descontos, preços, produtos e códigos nas telas de teste são de exemplo.' },
       { status: 'ok', texto: 'Hospedagem na Vercel (conta da Elisa) e código no GitHub (enxoval-app). No ar desde 16/12 em enxoval-app-navy.vercel.app; cada mudança publica sozinha.' },
       { status: 'ok', texto: 'Mesmo Supabase de hoje. Alunas atuais entram com a conta que já têm, sem importação.' },
       { status: 'pend', texto: 'Endereço app.enxovalinteligente.com.br: o DNS está na Cloudflare da agência. Pedir à agência acesso de Super Administrator. Até lá, os testes usam o link da Vercel.' },
@@ -53,7 +54,7 @@ const SECOES: Secao[] = [
       { status: 'ok', texto: 'Sair depois de 30 dias sem uso: fica para depois (16/12). Só existe no Supabase Pro (US$ 25/mês); até lá ela fica logada até sair.' },
       { status: 'ok', texto: 'Alunas atuais já têm conta, mas sem senha (hoje entram por código). Aprovado em 16/12: o app percebe que a conta não tem senha e manda direto o código para ela criar a senha.' },
       { status: 'ok', texto: 'Código do e-mail: o Supabase usa o mesmo prazo para todos os códigos (cadastro e senha). Fica 10 minutos para os dois.' },
-      { status: 'pend', texto: 'Texto dos Termos de Uso e da Política de Privacidade (revisão de advogado LGPD, porque a data da gestação é dado de saúde).' },
+      { status: 'pend', texto: 'Encomendar à advogada os Termos de Uso (30/12) e a Política de Privacidade, com atenção à LGPD, porque a data da gestação é dado de saúde.' },
       { status: 'pend', texto: 'Ligar o login pelo Google no Supabase (precisa criar o acesso no Google Cloud).' },
     ],
   },
@@ -62,7 +63,7 @@ const SECOES: Secao[] = [
     telas: [
       { nome: 'Início da sócia', para: '/inicio/socia' }, { nome: 'Início gratuito', para: '/inicio/gratuita' },
       { nome: 'Início da convidada', para: '/inicio/convidada' }, { nome: 'Folha de vantagens', para: '/inicio/vantagens' },
-      { nome: 'Cupons (aberto pelo "Ver cupom")', para: '/cupons?c=riachuelo30' },
+      { nome: 'Cupons (aberto pelo "Ver cupom")', para: '/cupons?c=upaslings30' },
     ],
     linhas: [
       { status: 'ok', texto: 'Uma versão para sócia e outra gratuita. Na gratuita, Cupons e Ofertas aparecem com cadeado e abrem a folha de vantagens.' },
@@ -88,7 +89,7 @@ const SECOES: Secao[] = [
   {
     num: '03', titulo: 'Cupons e ofertas', estado: 'Cupons prontos para testar; Ofertas a construir',
     telas: [
-      { nome: 'Cupons da sócia (pegar código e "Preciso de ajuda")', para: '/cupons?c=riachuelo30' },
+      { nome: 'Cupons da sócia (pegar código e "Preciso de ajuda")', para: '/cupons?c=upaslings30' },
     ],
     linhas: [
       { status: 'ok', texto: 'Cupons por marca com quantidade e prazo. Ofertas só para sócias; gratuita vê vitrine sem preço e sem link.' },
