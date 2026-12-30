@@ -7,7 +7,7 @@ import logo from '../img/logo.png'
 type Linha = { status: 'ok' | 'pend' | 'prop'; texto: string }
 type Secao = { num: string; titulo: string; estado: string; telas?: { nome: string; para: string }[]; linhas: Linha[] }
 
-const ATUALIZADO = '23/12/2026'
+const ATUALIZADO = '30/12/2026'
 
 const SECOES: Secao[] = [
   {
@@ -67,14 +67,13 @@ const SECOES: Secao[] = [
     linhas: [
       { status: 'ok', texto: 'Uma versão para sócia e outra gratuita. Na gratuita, Cupons e Ofertas aparecem com cadeado e abrem a folha de vantagens.' },
       { status: 'ok', texto: 'Níveis de acesso (v2, 16/12). Sócia e fundadora: tudo completo. Gratuita: Início parcial (só a planilha abre), Cupons bloqueado (mostra as vantagens do clube), Ofertas parcial (vitrine sem preço e sem link), Fórum parcial (lê e pergunta, sem avaliar), Lista parcial (itens sem as ofertas), Clube parcial (carteirinha gratuita e botão de assinar).' },
-      { status: 'ok', texto: 'Economia da sócia = "economia estimada": soma do desconto dos cupons que ela copiou.' },
       { status: 'ok', texto: 'Início da sócia em 7 partes (desenhos de 16/12): 1 topo com logo, sino de avisos, avatar com iniciais (foto opcional em Ajustes > Perfil), saudação e selo da fase que leva à Lista; 2 card de economia; 3 ofertas só para sócias; 4 itens da fase; 5 cupons acabando e kits; 6 meu enxoval, grupo e convites; 7 barra de navegação.' },
       { status: 'ok', texto: 'Ofertas só para sócias: carrossel com etiqueta, preço e preço de. Relâmpago mostra o timer, queimão mostra o estoque; o título traz o relâmpago que acaba primeiro. Cadastradas no painel admin e filtradas pela fase. Não vão para os grupos; saem do ar no fim do timer ou quando o estoque acaba.' },
       { status: 'ok', texto: 'Itens da fase: os 3 próximos itens ainda não comprados, com quantas ofertas e cupons cada um tem agora (pode ser "Sem oferta agora").' },
       { status: 'ok', texto: 'Cupons acabando: carrossel com os cupons perto de esgotar ou vencer, ordenados pelo que acaba primeiro. "Ver cupom" abre a aba Cupons já no cupom escolhido. Kits exclusivos do painel admin com a nota da Elisa.' },
       { status: 'ok', texto: 'Meu enxoval com progresso geral e por categoria, atalho do grupo de WhatsApp da fase e card "Você tem 3 convites de fundadora" (cada amiga que assinar vale +1 cupom exclusivo).' },
       { status: 'ok', texto: 'Barra com 6 abas fixas e marcador de cupom novo e de oferta nova. Aba Cupons: busca por marca, filtro por marca, ordenar por prazo, estoque ("12 de 50 já resgatados · quando acabar, acaba") e validade.' },
-      { status: 'pend', texto: 'Card de economia: o desenho novo soma "o desconto das compras que as marcas confirmaram" (relatório mensal de cada marca, um código por sócia). Em 15/12 foi decidida a "economia estimada" (soma dos cupons copiados). Falta a Elisa escolher qual vale.' },
+      { status: 'ok', texto: 'Card de economia (30/12): estimada agora, confirmada depois. Cupom em R$ entra assim que ela pega o código, como "estimado". Cupom em % não entra com valor (o app não sabe quanto ela gastou): aparece como "aguardando a marca". Quando chega o relatório mensal da marca (o desconto de cada código individual), tudo vira "confirmado" com o valor real. Não perguntamos à sócia quanto gastou.' },
       { status: 'ok', texto: 'Estoque do queimão e dos cupons (16/12): o app conta quantas sócias copiaram o código e a equipe ajusta à mão no painel.' },
       { status: 'ok', texto: 'Convites de fundadora (16/12): ficam para a 2ª etapa, junto do convite de 15%. Cada sócia ganha um link com código e, quando a amiga assina, o cupom extra é liberado.' },
       { status: 'prop', texto: 'Grupo da fase: link cadastrado no painel admin para cada fase, trocado à mão quando o grupo enche (como hoje os grupos por mês da DPP). É simples.' },

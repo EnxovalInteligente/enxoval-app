@@ -125,6 +125,11 @@ export function Inicio({ tipo, vantagensAberta = false }: { tipo: Tipo; vantagen
                 <span className="sequencia"><Icone nome="fogo" tam={12} /> 4 semanas</span>
               </div>
               <strong className="valor">{reais(186.4)}</strong>
+              <div className="eco-partes">
+                <span><b>{reais(126.4)}</b> confirmados pelas marcas</span>
+                <span><b>{reais(60)}</b> estimados (cupons em R$)</span>
+                <span><b>2 cupons de %</b> aguardando a marca</span>
+              </div>
               <div className="linha-base"><span>Códigos resgatados em dezembro</span><b>7</b></div>
             </section>
 
